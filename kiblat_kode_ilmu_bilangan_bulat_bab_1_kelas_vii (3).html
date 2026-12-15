@@ -1,0 +1,2755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KIBLAT — Kode Ilmu Bilangan Bulat (Bab 1 Kelas VII)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+          },
+          colors: {
+            sky: {
+              50: '#F0F9FF',
+              100: '#E0F2FE',
+              200: '#BAE6FD',
+              300: '#7DD3FC',
+              400: '#38BDF8',
+              500: '#0EA5E9',
+              600: '#0284C7',
+              700: '#0369A1',
+              800: '#075985',
+              900: '#0C4A6E',
+              950: '#082F49',
+            },
+            emerald: {
+              50: '#ECFDF5',
+              100: '#D1FAE5',
+              200: '#A7F3D0',
+              300: '#6EE7B7',
+              400: '#34D399',
+              500: '#10B981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065F46',
+              900: '#064E3B',
+              950: '#022C22',
+            },
+            slate: {
+              900: '#0F172A',
+              950: '#090D16',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F0F9FF;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    .islamic-pattern {
+      background: linear-gradient(135deg, #0369A1 0%, #0284C7 55%, #075985 100%);
+      background-image:
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23FFFFFF' stroke-width='0.8' stroke-opacity='0.14'%3E%3Cpath d='M30 0l8.66 15H56l-8.66 15L56 45H38.66L30 60l-8.66-15H4l8.66-15L4 15h17.34z'/%3E%3Ccircle cx='30' cy='30' r='9'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(135deg, #0369A1 0%, #0284C7 55%, #075985 100%);
+    }
+    .islamic-subtle-bg {
+      background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0l5 15 15 5-15 5-5 15-5-15L0 20l15-5z' fill='%230284C7' fill-opacity='0.045'/%3E%3C/svg%3E");
+    }
+    .fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseMarker {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+    .marker-pulse {
+      animation: pulseMarker 0.9s ease-in-out infinite;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-100 selection:text-sky-900">
+
+  <!-- HEADER UTAMA KIBLAT -->
+  <header class="islamic-pattern text-white shadow-lg sticky top-0 z-40 border-b border-sky-700/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 via-emerald-500 to-emerald-600 flex items-center justify-center shadow-md border border-emerald-200/70 shrink-0">
+            <!-- Bintang Rub el Hizb -->
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1l2.8 4.8L20 5l-.8 5.2L24 12l-4.8 2.8L20 20l-5.2-.8L12 24l-2.8-4.8L4 20l.8-5.2L0 12l4.8-2.8L4 4l5.2.8L12 1zm0 5.5A5.5 5.5 0 1017.5 12 5.5 5.5 0 0012 6.5z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">KIBLAT</h1>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500 text-white shadow-xs">Bab 1: Bilangan Bulat</span>
+            </div>
+            <p class="text-xs text-sky-100"><strong>Kode Ilmu Bilangan Bulat</strong> • Matematika Kelas VII SMP/MTs</p>
+          </div>
+        </div>
+
+        <button type="button" onclick="goHome()" class="sm:hidden px-3 py-1.5 rounded-xl bg-sky-800/90 hover:bg-sky-700 text-xs font-bold text-white border border-sky-500 transition cursor-pointer">
+          Beranda
+        </button>
+      </div>
+
+      <!-- Indikator Progres Bab 1 & Tombol Navigasi Utama -->
+      <div class="flex items-center gap-2.5 w-full sm:w-auto justify-between sm:justify-end">
+        <div class="flex items-center gap-2 bg-sky-950/75 px-3.5 py-1.5 rounded-xl border border-sky-400/30" title="Progres tersimpan otomatis di perangkat ini">
+          <span class="text-xs text-sky-100">Progres:</span>
+          <div class="flex gap-1.5" id="headerProgressDots"></div>
+          <span id="headerProgressText" class="text-xs font-extrabold text-emerald-300 ml-1">0/4</span>
+          <span id="autoSaveBadge" class="hidden md:inline-block text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 ml-1">💾 Tersimpan</span>
+        </div>
+
+        <button type="button" onclick="goHome()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-800/90 hover:bg-sky-700 text-white font-bold text-xs border border-sky-500/60 transition cursor-pointer">
+          🏠 Beranda
+        </button>
+
+        <button type="button" onclick="goInstructions()" id="btnHomeNav" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs shadow transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          Petunjuk Penggunaan
+        </button>
+
+        <button type="button" onclick="goAbout()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-800/90 hover:bg-sky-700 text-sky-100 font-bold text-xs border border-sky-500/60 transition cursor-pointer">
+          ℹ️ Tentang
+        </button>
+      </div>
+    </div>
+
+    <!-- BAR NAVIGASI SUB-BAB (PERTEMUAN 1, 2, 3 + ULANGAN & REFLEKSI) -->
+    <nav class="bg-sky-900/95 border-t border-sky-700/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 overflow-x-auto no-scrollbar">
+        <div id="meetingNavBar" class="grid grid-flow-col auto-cols-fr gap-2.5 min-w-[680px]"></div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- NOTIFIKASI TOAST -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- MODAL KONFIRMASI RESET PROGRES -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-sky-200 max-w-md w-full p-6 shadow-2xl fade-in">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl font-bold mb-4">
+        ↺
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-900">Reset Seluruh Progres Belajar?</h3>
+      <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+        Semua progres pertemuan, misi eksplorasi laboratorium, jawaban latihan pemanasan, studi kasus, nilai ulangan akhir, dan catatan refleksi pada Bab 1 akan dihapus dan kembali ke awal.
+      </p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm cursor-pointer">
+          Batal
+        </button>
+        <button type="button" onclick="confirmResetAllProgress()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs sm:text-sm shadow cursor-pointer">
+          Ya, Reset Progres
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KONTEN UTAMA -->
+  <main id="appMain" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8"></main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-sky-200/80 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+      <div>
+        <p class="font-bold text-slate-900">KIBLAT — Kode Ilmu Bilangan Bulat (Bab 1: Bilangan Bulat Kelas VII)</p>
+        <p class="font-semibold text-sky-700 mt-0.5">Najwa Nayla Aliansyah 1242050042 7C • <span class="text-emerald-600">💾 Progres tersimpan otomatis di perangkat ini</span></p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="goAbout()" class="px-3 py-1.5 rounded-lg border border-sky-200 hover:bg-sky-50 text-sky-700 transition font-semibold cursor-pointer">
+          Profil &amp; Tentang Web
+        </button>
+        <button type="button" onclick="openResetModal()" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:border-rose-300 hover:bg-rose-50 text-slate-600 hover:text-rose-700 transition font-medium cursor-pointer">
+          Reset Progres
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI & DATA KURIKULUM BAB 1: BILANGAN BULAT (KELAS VII)
+    // =========================================================================
+    const STORAGE_KEY = 'kiblat_bab1_bilangan_bulat_v1';
+    const LEGACY_STORAGE_KEY = 'thalib_bab1_bilangan_bulat_v3';
+
+    const STAGE_LABELS = [
+      { id: 1, short: 'Tahap 1', name: 'Apersepsi & Tadabbur' },
+      { id: 2, short: 'Tahap 2', name: 'Materi & Lab Garis Bilangan' },
+      { id: 3, short: 'Tahap 3', name: 'Latihan Pemanasan' },
+      { id: 4, short: 'Tahap 4', name: 'Misi Studi Kasus & Kode' }
+    ];
+
+    const MEETINGS_DATA = [
+      {
+        id: 1,
+        shortTitle: 'Pertemuan 1',
+        subtitle: 'Sub-Bab 1.1',
+        title: 'Memahami Bilangan Bulat & Membandingkannya pada Garis Bilangan',
+        quran: {
+          surah: 'QS. Al-Muthaffifin (83): 1–3',
+          sourceLabel: 'QS. Al-Muthaffifin [83]: ayat 1–3',
+          arabic: 'وَيْلٌ لِّلْمُطَفِّفِينَ ۙ الَّذِينَ إِذَا اكْتَالُوا عَلَى النَّاسِ يَسْتَوْفُونَ ۖ وَإِذَا كَالُوهُمْ أَو وَّزَنُوهُمْ يُخْسِرُونَ',
+          translation: '“Celakalah bagi orang-orang yang curang (dalam menakar dan menimbang)! (Yaitu) orang-orang yang apabila menerima takaran dari orang lain mereka minta dicukupkan, dan apabila mereka menakar atau menimbang (untuk orang lain), mereka mengurangi.”',
+          bridge: 'Dalam timbangan (Al-Mizan), posisi seimbang tepat berada di titik nol (0). Menambah timbangan secara curang bagi diri sendiri bergeser ke arah positif (+), sedangkan mengurangi hak orang lain bergeser ke arah negatif (−). Melalui garis bilangan bulat dari −∞ hingga +∞, kita belajar membandingkan posisi setiap nilai secara jujur dan adil sesuai kenyataan.'
+        },
+        apersepsi: {
+          headline: 'Dari Suhu Kulkas Kantin hingga Kedalaman Laut: Mengapa Kita Butuh Bilangan Negatif?',
+          story: 'Bayangkan kamu menjadi petugas piket Kantin Kejujuran di sekolah. Suhu ruang kelas berada di 26°C di atas nol (+26), sedangkan suhu freezer es krim berada di 18°C di bawah nol (−18). Tanpa bilangan bulat negatif, kita tidak bisa membedakan antara suhu hangat di atas nol dan suhu beku di bawah nol!',
+          points: [
+            'Bilangan bulat terdiri atas bilangan bulat negatif (..., −3, −2, −1), bilangan nol (0), dan bilangan bulat positif (1, 2, 3, ...).',
+            'Semakin ke kanan pada garis bilangan mendatar, nilainya semakin besar; semakin ke kiri, nilainya semakin kecil.',
+            'Titik nol (0) menjadi titik acuan keseimbangan (Al-Mizan) yang memisahkan nilai positif dan negatif.'
+          ]
+        },
+        materi: {
+          summary: [
+            'Himpunan bilangan bulat membentang tak terbatas ke kiri dan ke kanan: {..., −3, −2, −1, 0, 1, 2, 3, ...}.',
+            'Untuk membandingkan dua bilangan bulat, perhatikan letaknya pada garis bilangan: bilangan di sebelah kanan selalu lebih besar (>) daripada bilangan di sebelah kiri (<).',
+            'Contoh: −2 > −7 karena −2 berada di sebelah kanan −7 pada garis bilangan.'
+          ],
+          labType: 'compare',
+          defaultA: -4,
+          defaultB: 3,
+          labChallenges: [
+            {
+              id: 'lc1_1',
+              title: 'Eksplorasi 1: Membandingkan Dua Bilangan Negatif',
+              instruction: 'Atur Bilangan Pertama (Titik A) = −8 dan Bilangan Kedua (Titik B) = −3 pada Laboratorium Garis Bilangan di atas, lalu amati posisinya!',
+              checkType: 'compare',
+              targetA: -8,
+              targetB: -3,
+              hint: 'Ketik −8 pada kolom Bilangan Pertama (Titik A) dan −3 pada kolom Bilangan Kedua (Titik B).',
+              question: 'Setelah melihat posisi Titik A (−8) dan Titik B (−3) di garis bilangan, pernyataan mana yang tepat?',
+              options: [
+                'Titik A (−8) berada di sebelah kanan Titik B (−3), sehingga −8 > −3',
+                'Titik B (−3) berada di sebelah kanan Titik A (−8), sehingga −3 > −8',
+                'Jarak dari Titik A (−8) ke Titik B (−3) adalah 11 satuan'
+              ],
+              correctIndex: 1,
+              explanation: 'Benar! Pada garis bilangan, −3 terletak 5 satuan di sebelah kanan −8, sehingga −3 > −8.'
+            },
+            {
+              id: 'lc1_2',
+              title: 'Eksplorasi 2: Skala Interval Besar (×10)',
+              instruction: 'Ubah Skala Interval menjadi ×10, lalu atur Titik A = −30 dan Titik B = 20 pada laboratorium!',
+              checkType: 'compare',
+              targetStep: 10,
+              targetA: -30,
+              targetB: 20,
+              hint: 'Klik tombol Skala Interval ×10, lalu isi Titik A = −30 dan Titik B = 20.',
+              question: 'Dengan skala ×10, berapa satuan langkah (kotak interval) jarak dari Titik A (−30) menuju Titik B (+20)?',
+              options: [
+                '3 langkah interval (30 satuan)',
+                '5 langkah interval (50 satuan)',
+                '1 langkah interval (10 satuan)'
+              ],
+              correctIndex: 1,
+              explanation: 'Tepat! Dari −30 ke 0 berjarak 3 interval (30 satuan) dan dari 0 ke +20 berjarak 2 interval (20 satuan), totalnya 5 langkah interval = 50 satuan.'
+            }
+          ]
+        },
+        warmup: [
+          {
+            id: 'w1_1',
+            question: 'Manakah pernyataan perbandingan bilangan bulat berikut yang benar?',
+            options: ['−9 > −4', '−3 < −8', '−2 > −6', '0 < −1'],
+            correctIndex: 2,
+            explanation: 'Pada garis bilangan, −2 terletak di sebelah kanan −6 sehingga −2 > −6.'
+          },
+          {
+            id: 'w1_2',
+            question: 'Urutan bilangan bulat berikut dari yang terkecil ke terbesar adalah ....',
+            options: ['−1, −5, 0, 3', '−5, −1, 0, 3', '3, 0, −1, −5', '0, −1, −5, 3'],
+            correctIndex: 1,
+            explanation: 'Semakin ke kiri nilainya semakin kecil, sehingga urutannya adalah −5, −1, 0, 3.'
+          },
+          {
+            id: 'w1_3',
+            question: 'Sebuah kapal selam berada pada kedalaman 45 meter di bawah permukaan laut. Penulisan bilangan bulat yang tepat untuk posisi tersebut adalah ....',
+            options: ['+45', '0', '−45', '450'],
+            correctIndex: 2,
+            explanation: 'Permukaan laut adalah titik 0, sehingga posisi di bawah permukaan laut ditulis negatif (−45).'
+          }
+        ],
+        caseStudy: {
+          title: 'Misi Kode 1: Piket Kantin Kejujuran & Skor Poin Pramuka Kelas 7',
+          story: 'Rania dan Dimas menjadi petugas piket OSIS yang memeriksa suhu ruang penyimpanan Kantin Kejujuran SMP sebelum bel masuk: Freezer Es Krim bersuhu −18°C, Kulkas Minuman Dingin bersuhu +4°C, dan Ruang Kelas 7B bersuhu +26°C. Selain itu, mereka juga merekap selisih poin kedisiplinan gugus pramuka kelas 7 dengan acuan skor standar 0: Regu Elang (−12 poin), Regu Melati (+15 poin), dan Regu Rajawali (−5 poin). Pecahkan 3 tantangan berikut untuk membuka 3 huruf Kode Ilmu!',
+          islamicValue: 'Mencatat suhu penyimpanan makanan dan poin regu secara jujur tanpa mengubah angka adalah wujud nyata sifat amanah dan menjauhi kecurangan (QS. Al-Muthaffifin: 1–3).',
+          secretWord: 'JUJUR',
+          letterCodes: ['JU', 'J', 'UR'],
+          motivationalQuote: '“Kejujuran adalah kompas (kiblat) hati seorang penuntut ilmu; angka yang dicatat apa adanya akan membawa keberkahan dalam setiap langkah belajar.”',
+          motivationalSub: 'MasyaAllah! Kamu telah merangkai kata kunci pertama: JUJUR. Lanjutkan perjalananmu membuka kode ilmu berikutnya!',
+          tasks: [
+            {
+              id: 'c1_1',
+              codePiece: 'JU',
+              prompt: 'Berdasarkan catatan suhu di Kantin Kejujuran, urutan tempat dari yang paling dingin ke paling hangat adalah ....',
+              options: [
+                'Kulkas Minuman (+4°C), Freezer Es Krim (−18°C), Ruang Kelas (+26°C)',
+                'Freezer Es Krim (−18°C), Kulkas Minuman (+4°C), Ruang Kelas (+26°C)',
+                'Ruang Kelas (+26°C), Kulkas Minuman (+4°C), Freezer Es Krim (−18°C)',
+                'Freezer Es Krim (−18°C), Ruang Kelas (+26°C), Kulkas Minuman (+4°C)'
+              ],
+              correctIndex: 1,
+              feedback: 'Tepat! −18°C berada paling kiri pada garis bilangan, diikuti +4°C, dan paling kanan +26°C. Kamu memperoleh potongan kode huruf: "JU"!'
+            },
+            {
+              id: 'c1_2',
+              codePiece: 'J',
+              prompt: 'Jika dibandingkan antara Regu Elang (−12 poin) dan Regu Rajawali (−5 poin), regu manakah yang posisinya lebih tinggi dan mengapa?',
+              options: [
+                'Regu Elang, karena 12 lebih besar dari 5',
+                'Regu Rajawali, karena −5 terletak di sebelah kanan −12 pada garis bilangan (−5 > −12)',
+                'Keduanya sama tinggi karena sama-sama bertanda negatif',
+                'Regu Elang, karena −12 lebih dekat ke nol'
+              ],
+              correctIndex: 1,
+              feedback: 'Benar sekali! Pada bilangan negatif, −5 lebih dekat ke titik nol dibandingkan −12 sehingga −5 > −12. Kamu memperoleh potongan kode huruf: "J"!'
+            },
+            {
+              id: 'c1_3',
+              codePiece: 'UR',
+              prompt: 'Berapa derajat Celsius selisih suhu antara Ruang Kelas 7B (+26°C) dan Freezer Es Krim (−18°C)?',
+              options: ['8°C', '18°C', '44°C', '−44°C'],
+              correctIndex: 2,
+              feedback: 'MasyaAllah, tepat! Jarak dari −18°C ke 0°C adalah 18°C, ditambah dari 0°C ke +26°C adalah 26°C, sehingga selisihnya 18 + 26 = 44°C. Potongan kode terakhir "UR" terbuka!'
+            }
+          ]
+        }
+      },
+      {
+        id: 2,
+        shortTitle: 'Pertemuan 2',
+        subtitle: 'Sub-Bab 1.2',
+        title: 'Penjumlahan dan Pengurangan Bilangan Bulat',
+        quran: {
+          surah: 'QS. Az-Zalzalah (99): 7–8',
+          sourceLabel: 'QS. Az-Zalzalah [99]: ayat 7–8',
+          arabic: 'فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ ﴿٧﴾ وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ ﴿٨﴾',
+          translation: '“Barang siapa yang mengerjakan kebaikan seberat dzarrah pun, niscaya dia akan melihat (balasan)nya. Dan barang siapa yang mengerjakan kejahatan sebesar dzarrah pun, niscaya dia akan melihat (balasan)nya pula.”',
+          bridge: 'Setiap kebaikan (+1) menggeser catatan amal kita ke arah kanan, sementara keburukan (−1) menggesernya ke kiri. Ketika kita menghapus catatan buruk (mengurangi bilangan negatif: a − (−b) = a + b), posisi kita kembali melangkah maju ke kanan!'
+        },
+        apersepsi: {
+          headline: 'Mengelola Saldo Kas Kelas & Uang Saku: Mengapa Mengurangi Negatif Jadi Bertambah?',
+          story: 'Pernahkah bendahara kelas mencatat kekurangan kas sebesar −Rp15.000, lalu ternyata nota pengeluaran itu dibatalkan? Saat catatan minus (−15) dihapus (dikurangkan), kas kelas justru bertambah +15! Inilah konsep nyata operasi penjumlahan dan pengurangan bilangan bulat.',
+          points: [
+            'Penjumlahan dengan bilangan positif (+) melangkah ke kanan pada garis bilangan.',
+            'Penjumlahan dengan bilangan negatif (−) melangkah ke kiri pada garis bilangan.',
+            'Pengurangan adalah penjumlahan dengan lawan bilangannya: a − b = a + (−b) dan a − (−b) = a + b.'
+          ]
+        },
+        materi: {
+          summary: [
+            'Aturan arah pada garis bilangan: mulai dari bilangan pertama, lalu bergerak sesuai tanda operasi dan bilangan kedua.',
+            'Menambah positif (+) atau mengurangi negatif (− (−b)) bergerak ke kanan.',
+            'Menambah negatif (+ (−b)) atau mengurangi positif (− (+b)) bergerak ke kiri.'
+          ],
+          labType: 'addsub',
+          defaultA: -3,
+          defaultOp: '+',
+          defaultB: 7,
+          labChallenges: [
+            {
+              id: 'lc2_1',
+              title: 'Eksplorasi 1: Melompat Melewati Titik Nol',
+              instruction: 'Simulasikan (−4) + 9 di laboratorium (set Awal = −4, Operasi = +, Bilangan Kedua = 9), lalu klik "▶ Putar Animasi Loncatan"!',
+              checkType: 'addsub',
+              targetA: -4,
+              targetOp: '+',
+              targetB: 9,
+              hint: 'Isi Bilangan Pertama = −4, pilih tombol operasi +, isi Bilangan Kedua = 9, lalu amati garis bilangan.',
+              question: 'Ke arah mana busur loncatan bergerak dari titik −4 dan di angka berapa panah berhenti?',
+              options: [
+                'Bergerak 9 langkah ke kiri dan berhenti di −13',
+                'Bergerak 9 langkah ke kanan melewati 0 dan berhenti di +5',
+                'Bergerak 4 langkah ke kanan dan berhenti di +9'
+              ],
+              correctIndex: 1,
+              explanation: 'Mantap! Dari −4 melompat 9 langkah ke kanan melewati 0 akan mendarat tepat di +5.'
+            },
+            {
+              id: 'lc2_2',
+              title: 'Eksplorasi 2: Mengurangi Bilangan Negatif',
+              instruction: 'Uji operasi 2 − (−5) pada laboratorium (set Awal = 2, Operasi = −, Bilangan Kedua = −5) dan putar animasinya!',
+              checkType: 'addsub',
+              targetA: 2,
+              targetOp: '−',
+              targetB: -5,
+              hint: 'Isi Bilangan Pertama = 2, pilih tombol operasi −, lalu isi Bilangan Kedua = −5.',
+              question: 'Mengapa panah hasil 2 − (−5) mendarat di +7 pada garis bilangan?',
+              options: [
+                'Karena mengurangi negatif (− (−5)) berbalik arah melangkah 5 satuan ke kanan (2 + 5 = 7)',
+                'Karena 2 dikurangi 5 sama dengan 7',
+                'Karena semua hasil pengurangan selalu positif'
+              ],
+              correctIndex: 0,
+              explanation: 'Benar sekali! Mengurangi bilangan negatif sama dengan menambah lawannya, sehingga bergerak 5 langkah ke kanan menjadi +7.'
+            }
+          ]
+        },
+        warmup: [
+          {
+            id: 'w2_1',
+            question: 'Hasil dari (−8) + 13 adalah ....',
+            options: ['−21', '−5', '+5', '+21'],
+            correctIndex: 2,
+            explanation: 'Dari titik −8 melangkah 13 satuan ke kanan melewati 0 hingga tiba di +5.'
+          },
+          {
+            id: 'w2_2',
+            question: 'Hasil dari 6 − (−9) adalah ....',
+            options: ['−3', '+3', '−15', '+15'],
+            correctIndex: 3,
+            explanation: 'Mengurangi bilangan negatif sama dengan menambah lawannya: 6 − (−9) = 6 + 9 = 15.'
+          },
+          {
+            id: 'w2_3',
+            question: 'Hasil dari (−12) − 5 adalah ....',
+            options: ['−17', '−7', '+7', '+17'],
+            correctIndex: 0,
+            explanation: 'Dari titik −12 melangkah 5 satuan lagi ke kiri sehingga menjadi −17.'
+          }
+        ],
+        caseStudy: {
+          title: 'Misi Kode 2: Bendahara Kas Kelas 7A & Kartu Transportasi Sekolah',
+          story: 'Naufal dipercaya teman-temannya menjadi Bendahara Kelas 7A. Pada awal bulan, kas kelas memiliki catatan kurang bayar (defisit) sebesar −Rp25.000 (ditulis −25 dalam ribuan rupiah) karena kemarin meminjam dana untuk membeli spidol dan penghapus papan tulis. Pada hari Senin, terkumpul iuran kas kelas sebesar +70 ribu rupiah, lalu dipakai membeli kertas karton mading sebesar 30 ribu rupiah. Saat memeriksa ulang kuitansi, Naufal sadar ada catatan pengeluaran keliru sebesar −15 ribu rupiah yang ternyata sudah dibatalkan oleh toko. Selesaikan setiap tantangan untuk membuka huruf Kode Ilmu!',
+          islamicValue: 'Mencatat setiap pemasukan, pengeluaran, dan pembatalan transaksi secara teliti menjaga amanah teman sekelas dan mencegah prasangka.',
+          secretWord: 'TELITI',
+          letterCodes: ['TE', 'LI', 'TI'],
+          motivationalQuote: '“Sebagaimana setiap amal sekecil dzarrah dicatat dengan cermat, ketelitianmu menghitung setiap langkah positif dan negatif adalah kunci kesuksesan di masa depan.”',
+          motivationalSub: 'Hebat! Kata kunci kedua telah terbuka utuh: TELITI. Terus semangat menaklukkan tantangan berikutnya!',
+          tasks: [
+            {
+              id: 'c2_1',
+              codePiece: 'TE',
+              prompt: 'Dari posisi defisit awal −25 ribu rupiah lalu menerima iuran kas +70 ribu rupiah, berapakah saldo kas kelas sementara (dalam ribuan)?',
+              options: ['−95', '+45', '+95', '−45'],
+              correctIndex: 1,
+              feedback: 'Tepat! (−25) + 70 = +45 (saldo kas kelas menjadi +Rp45.000). Potongan kode huruf "TE" berhasil dibuka!'
+            },
+            {
+              id: 'c2_2',
+              codePiece: 'LI',
+              prompt: 'Setelah dipakai membeli kertas karton mading sebesar 30 ribu rupiah, berapakah saldo kas kelas sebelum koreksi?',
+              options: ['+15 ribu rupiah', '+75 ribu rupiah', '−15 ribu rupiah', '+30 ribu rupiah'],
+              correctIndex: 0,
+              feedback: 'Benar! 45 − 30 = +15 ribu rupiah. Potongan kode huruf "LI" berhasil dibuka!'
+            },
+            {
+              id: 'c2_3',
+              codePiece: 'TI',
+              prompt: 'Karena pengeluaran keliru sebesar −15 ribu rupiah dibatalkan (dikurangkan dari saldo: 15 − (−15)), berapakah saldo akhir kas kelas 7A yang sebenarnya?',
+              options: ['0 rupiah', '+30 ribu rupiah', '−30 ribu rupiah', '+15 ribu rupiah'],
+              correctIndex: 1,
+              feedback: 'Luar biasa! Mengurangi catatan negatif berarti 15 − (−15) = 15 + 15 = +30 ribu rupiah. Potongan kode terakhir "TI" terbuka!'
+            }
+          ]
+        }
+      },
+      {
+        id: 3,
+        shortTitle: 'Pertemuan 3',
+        subtitle: 'Sub-Bab 1.3',
+        title: 'Perkalian, Pembagian, dan Operasi Campuran Bilangan Bulat',
+        quran: {
+          surah: 'QS. Al-Baqarah (2): 261',
+          sourceLabel: 'QS. Al-Baqarah [2]: ayat 261',
+          arabic: 'مَّثَلُ الَّذِينَ يُنفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ أَنبَتَتْ سَبْعَ سَنَابِلَ فِي كُلِّ سُنبُلَةٍ مِّائَةُ حَبَّةٍ ۗ وَاللَّهُ يُضَاعِفُ لِمَن يَشَاءُ',
+          translation: '“Perumpamaan (nafkah yang dikeluarkan oleh) orang-orang yang menafkahkan hartanya di jalan Allah adalah serupa dengan sebutir benih yang menumbuhkan tujuh bulir, pada tiap-tiap bulir seratus biji. Allah melipatgandakan (ganjaran) bagi siapa yang Dia kehendaki.”',
+          bridge: 'Perkalian adalah penjumlahan berulang yang melipatgandakan nilai secara teratur (7 × 100 = 700), sedangkan pembagian membagi suatu amanah menjadi bagian-bagian yang sama rata dan adil tanpa memihak.'
+        },
+        apersepsi: {
+          headline: 'Skor Lomba Cerdas Cermat & Pembagian Paket Baksos Kelas VII',
+          story: 'Saat mengikuti lomba Cerdas Cermat Class Meeting, setiap jawaban benar bernilai +4 dan jawaban salah bernilai −2. Jika timmu menjawab 4 soal salah, total pengurangannya adalah 4 × (−2) = −8! Perkalian dan pembagian bilangan bulat sangat sering kita pakai dalam perhitungan skor dan pembagian logistik.',
+          points: [
+            'Hasil kali atau bagi dua bilangan bulat bertanda SAMA selalu POSITIF ((+) × (+) = (+) dan (−) × (−) = (+)).',
+            'Hasil kali atau bagi dua bilangan bulat bertanda BEDA selalu NEGATIF ((+) × (−) = (−) dan (−) × (+) = (−)).',
+            'Urutan operasi campuran (KABATAKU): tanda kurung didahulukan, lalu perkalian/pembagian dari kiri ke kanan, kemudian penjumlahan/pengurangan.'
+          ]
+        },
+        materi: {
+          summary: [
+            'Aturan tanda perkalian & pembagian: tanda sama → positif (+), tanda berbeda → negatif (−).',
+            'Perkalian a × b berarti melakukan a kali lompatan sebesar b satuan dari titik 0.',
+            'Pada operasi campuran, dahulukan operasi di dalam kurung, diikuti × atau ÷, lalu + atau −.'
+          ],
+          labType: 'muldiv',
+          defaultA: 3,
+          defaultOp: '×',
+          defaultB: -4,
+          labChallenges: [
+            {
+              id: 'lc3_1',
+              title: 'Eksplorasi 1: Lompatan Berulang ke Arah Negatif',
+              instruction: 'Atur laboratorium untuk menghitung 4 × (−3) (set a = 4, Operasi = ×, b = −3), lalu tekan "▶ Putar Animasi Loncatan"!',
+              checkType: 'muldiv',
+              targetA: 4,
+              targetOp: '×',
+              targetB: -3,
+              hint: 'Isi Bilangan Pertama = 4, pilih operasi ×, dan isi Bilangan Kedua = −3 (gunakan skala ×1 atau ×5 agar terlihat jelas).',
+              question: 'Bagaimana pola busur loncatan 4 × (−3) yang muncul di garis bilangan?',
+              options: [
+                '4 kali lompatan ke kiri sebesar 3 satuan dari 0 hingga mendarat di −12',
+                '3 kali lompatan ke kanan sebesar 4 satuan hingga mendarat di +12',
+                '4 kali lompatan ke kanan sebesar 3 satuan hingga mendarat di +12'
+              ],
+              correctIndex: 0,
+              explanation: 'Tepat! 4 × (−3) artinya melakukan 4 kali lompatan ke kiri masing-masing 3 satuan dari titik 0: −3, −6, −9, dan berhenti di −12.'
+            },
+            {
+              id: 'lc3_2',
+              title: 'Eksplorasi 2: Perkalian Dua Bilangan Negatif',
+              instruction: 'Sekarang ubah Bilangan Pertama (a) = −3 dan Bilangan Kedua (b) = −4 dengan operasi × pada laboratorium!',
+              checkType: 'muldiv',
+              targetA: -3,
+              targetOp: '×',
+              targetB: -4,
+              hint: 'Isi Bilangan Pertama = −3, pilih operasi ×, dan isi Bilangan Kedua = −4.',
+              question: 'Ke arah mana lompatan (−3) × (−4) bergerak dan berapa hasil akhirnya?',
+              options: [
+                'Bergerak ke kiri dan berhenti di −12',
+                'Bergerak ke kanan (berbalik arah karena negatif × negatif) dan berhenti di +12',
+                'Tetap diam di titik 0'
+              ],
+              correctIndex: 1,
+              explanation: 'Hebat! Tanda negatif pada pengali membalik arah lompatan −4 menjadi ke kanan sebanyak 3 kali (+4, +8, +12).'
+            }
+          ]
+        },
+        warmup: [
+          {
+            id: 'w3_1',
+            question: 'Hasil dari (−6) × (−5) adalah ....',
+            options: ['−30', '−11', '+11', '+30'],
+            correctIndex: 3,
+            explanation: 'Dua bilangan bertanda sama (negatif × negatif) menghasilkan bilangan positif: +30.'
+          },
+          {
+            id: 'w3_2',
+            question: 'Hasil dari (−48) ÷ 6 adalah ....',
+            options: ['−8', '+8', '−6', '+6'],
+            correctIndex: 0,
+            explanation: 'Negatif dibagi positif menghasilkan bilangan negatif: −48 ÷ 6 = −8.'
+          },
+          {
+            id: 'w3_3',
+            question: 'Hasil dari 12 + (−4) × 5 adalah ....',
+            options: ['+40', '−8', '+8', '−40'],
+            correctIndex: 1,
+            explanation: 'Kerjakan perkalian lebih dulu: (−4) × 5 = −20, kemudian 12 + (−20) = −8.'
+          }
+        ],
+        caseStudy: {
+          title: 'Misi Kode 3: Turnamen Cerdas Cermat & Panitia Bakti Sosial Kelas 7',
+          story: 'Dalam acara Class Meeting SMP, Kelas 7C mengikuti Babak Cepat Tepat Cerdas Cermat Islami. Aturan panitia sangat jelas: jawaban benar mendapat skor +4, jawaban salah mendapat penalti −2, dan soal yang dilewati mendapat skor 0. Dalam 15 soal, regu Kelas 7C menjawab benar 9 soal, salah 4 soal, dan melewati 2 soal. Setelah lomba selesai, panitia juga membagi rata paket alat tulis dari total stok 60 buku yang sempat berkurang 12 buku rusak (60 − 12) kepada 8 perwakilan kelas secara adil. Kumpulkan seluruh potongan huruf kode dari misi terakhir ini!',
+          islamicValue: 'Sportif menerima skor sesuai usaha tanpa protes curang serta membagikan bantuan secara merata adalah wujud amanah pelajar muslim.',
+          secretWord: 'AMANAH',
+          letterCodes: ['AM', 'AN', 'AH'],
+          motivationalQuote: '“Ilmu yang disertai sikap AMANAH menjadikan seorang pelajar tidak hanya cerdas berhitung, tetapi juga dapat dipercaya oleh sesama dan diridhai Allah SWT.”',
+          motivationalSub: 'Barakallahu fiik! Kata kunci ketiga AMANAH telah terbuka. Tiga kode ilmu (JUJUR • TELITI • AMANAH) kini lengkap!',
+          tasks: [
+            {
+              id: 'c3_1',
+              codePiece: 'AM',
+              prompt: 'Berapakah total skor yang diperoleh Regu Kelas 7C dari 9 jawaban benar dan 4 jawaban salah?',
+              options: ['+44 poin', '+28 poin', '+36 poin', '−28 poin'],
+              correctIndex: 1,
+              feedback: 'Tepat! Skor benar = 9 × (+4) = +36, skor salah = 4 × (−2) = −8. Total = 36 + (−8) = +28 poin. Potongan kode huruf "AM" berhasil dibuka!'
+            },
+            {
+              id: 'c3_2',
+              codePiece: 'AN',
+              prompt: 'Jika pada babak bonus Regu Kelas 7C mendapat tambahan skor dari operasi campuran  10 + (−3) × 4 , berapakah perubahan skor babak bonus tersebut?',
+              options: ['+28 poin', '−2 poin', '+22 poin', '−12 poin'],
+              correctIndex: 1,
+              feedback: 'Benar! Kerjakan perkalian dulu: (−3) × 4 = −12, lalu 10 + (−12) = −2 poin. Potongan kode huruf "AN" berhasil dibuka!'
+            },
+            {
+              id: 'c3_3',
+              codePiece: 'AH',
+              prompt: 'Dari stok 60 buku donasi yang dikurangi 12 buku rusak lalu dibagi rata ke 8 kelas dengan rumus (60 − 12) ÷ 8, berapa buku yang diterima setiap kelas?',
+              options: ['4 buku', '6 buku', '8 buku', '12 buku'],
+              correctIndex: 1,
+              feedback: 'Alhamdulillah, sempurna! (60 − 12) ÷ 8 = 48 ÷ 8 = 6 buku per kelas. Potongan kode terakhir "AH" terbuka!'
+            }
+          ]
+        }
+      }
+    ];
+
+    const FINAL_EXAM_QUESTIONS = [
+      {
+        id: 'ex1',
+        question: 'Suhu di puncak Gunung Semeru pada dini hari tercatat −4°C, sedangkan pada siang hari naik menjadi 11°C. Kenaikan suhu yang terjadi adalah ....',
+        options: ['7°C', '11°C', '15°C', '−15°C'],
+        correctIndex: 2,
+        explanation: 'Kenaikan suhu = suhu akhir − suhu awal = 11 − (−4) = 11 + 4 = 15°C.'
+      },
+      {
+        id: 'ex2',
+        question: 'Di antara bilangan bulat berikut: −17, −4, −23, −9, bilangan yang nilainya paling besar adalah ....',
+        options: ['−23', '−17', '−9', '−4'],
+        correctIndex: 3,
+        explanation: '−4 terletak paling kanan dibandingkan bilangan negatif lainnya sehingga −4 adalah yang terbesar.'
+      },
+      {
+        id: 'ex3',
+        question: 'Hasil dari (−24) + 39 − 18 adalah ....',
+        options: ['−3', '+3', '+33', '−45'],
+        correctIndex: 0,
+        explanation: '(−24) + 39 = +15, lalu 15 − 18 = −3.'
+      },
+      {
+        id: 'ex4',
+        question: 'Hasil dari (−15) − (−22) adalah ....',
+        options: ['−37', '−7', '+7', '+37'],
+        correctIndex: 2,
+        explanation: '(−15) − (−22) = −15 + 22 = +7.'
+      },
+      {
+        id: 'ex5',
+        question: 'Hasil dari (−7) × 8 adalah ....',
+        options: ['+56', '−56', '+15', '−1'],
+        correctIndex: 1,
+        explanation: 'Negatif dikali positif menghasilkan negatif: (−7) × 8 = −56.'
+      },
+      {
+        id: 'ex6',
+        question: 'Hasil dari (−72) ÷ (−9) adalah ....',
+        options: ['−8', '+8', '−9', '+9'],
+        correctIndex: 1,
+        explanation: 'Negatif dibagi negatif menghasilkan positif: (−72) ÷ (−9) = +8.'
+      },
+      {
+        id: 'ex7',
+        question: 'Nilai dari 20 − 6 × (−3) adalah ....',
+        options: ['−42', '+2', '+38', '−38'],
+        correctIndex: 2,
+        explanation: 'Dahulukan perkalian: 6 × (−3) = −18, kemudian 20 − (−18) = 20 + 18 = +38.'
+      },
+      {
+        id: 'ex8',
+        question: 'Dalam ujian matematika SMP, jawaban benar diberi skor +5, salah −2, dan tidak dijawab 0. Dari 20 soal, Aisyah menjawab benar 14 soal, salah 3 soal, dan sisanya tidak dijawab. Skor total Aisyah adalah ....',
+        options: ['64', '70', '76', '58'],
+        correctIndex: 0,
+        explanation: 'Skor = (14 × 5) + (3 × (−2)) + (3 × 0) = 70 − 6 + 0 = 64.'
+      },
+      {
+        id: 'ex9',
+        question: 'Seekor ikan berenang pada kedalaman 14 meter di bawah permukaan laut (−14 m), lalu naik sejauh 6 meter. Posisi ikan sekarang adalah ....',
+        options: ['20 meter di bawah permukaan laut (−20 m)', '8 meter di bawah permukaan laut (−8 m)', '8 meter di atas permukaan laut (+8 m)', '6 meter di bawah permukaan laut (−6 m)'],
+        correctIndex: 1,
+        explanation: '(−14) + 6 = −8, artinya 8 meter di bawah permukaan laut.'
+      },
+      {
+        id: 'ex10',
+        question: 'Hasil dari ((−36) ÷ 4) × (−5) adalah ....',
+        options: ['−45', '+45', '−20', '+20'],
+        correctIndex: 1,
+        explanation: '(−36) ÷ 4 = −9, lalu (−9) × (−5) = +45.'
+      }
+    ];
+
+    const REFLECTION_COMMITMENTS = [
+      'Menjaga kejujuran saat mencatat keuangan kas kelas, piket kantin, maupun tugas sekolah (JUJUR).',
+      'Memeriksa ulang langkah perhitungan operasi bilangan bulat dengan sabar dan tidak tergesa-gesa (TELITI).',
+      'Menyelesaikan tugas belajar tepat waktu tanpa menyontek sebagai wujud tanggung jawab (AMANAH).',
+      'Membantu teman sekelas yang masih kesulitan memahami garis bilangan dan bilangan negatif.'
+    ];
+
+    const DEFAULT_REFLECTION = {
+      understanding1: '',
+      understanding2: '',
+      understanding3: '',
+      selectedCommitments: [],
+      personalNote: '',
+      savedAt: ''
+    };
+
+    function createInitialState() {
+      return {
+        agreedInstructions: false,
+        currentView: 'home', // 'home' | 'instructions' | 'about' | 'meeting' | 'exam'
+        currentMeetingId: 1,
+        currentStage: 1,
+        completedMeetings: [],
+        warmupAttempts: {},
+        labChallengeProgress: {},
+        caseProgress: {},
+        labState: {
+          center: 0,
+          step: 1,
+          a: -4,
+          b: 3,
+          op: '+',
+          animStep: null
+        },
+        examCurrentQuestion: 0,
+        examAnswers: {},
+        examSubmitted: false,
+        examScore: null,
+        reflectionData: { ...DEFAULT_REFLECTION, selectedCommitments: [] },
+        lastSavedAt: null
+      };
+    }
+
+    let appState = createInitialState();
+    let jumpAnimTimer = null;
+
+    function saveState() {
+      try {
+        appState.lastSavedAt = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        const badge = document.getElementById('autoSaveBadge');
+        if (badge) {
+          badge.textContent = '💾 Tersimpan';
+        }
+      } catch (err) {
+        console.warn('Gagal menyimpan progres ke penyimpanan lokal perangkat:', err);
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const base = createInitialState();
+          appState = {
+            ...base,
+            ...parsed,
+            completedMeetings: Array.isArray(parsed.completedMeetings) ? parsed.completedMeetings : [],
+            warmupAttempts: parsed.warmupAttempts && typeof parsed.warmupAttempts === 'object' ? parsed.warmupAttempts : {},
+            labChallengeProgress: parsed.labChallengeProgress && typeof parsed.labChallengeProgress === 'object' ? parsed.labChallengeProgress : {},
+            caseProgress: parsed.caseProgress && typeof parsed.caseProgress === 'object' ? parsed.caseProgress : {},
+            labState: {
+              ...base.labState,
+              ...(parsed.labState && typeof parsed.labState === 'object' ? parsed.labState : {}),
+              animStep: null
+            },
+            examAnswers: parsed.examAnswers && typeof parsed.examAnswers === 'object' ? parsed.examAnswers : {},
+            reflectionData: {
+              ...DEFAULT_REFLECTION,
+              ...(parsed.reflectionData && typeof parsed.reflectionData === 'object' ? parsed.reflectionData : {}),
+              selectedCommitments: Array.isArray(parsed.reflectionData?.selectedCommitments)
+                ? parsed.reflectionData.selectedCommitments
+                : []
+            }
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        }
+      } catch (err) {
+        console.warn('Gagal memuat progres tersimpan:', err);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatSigned(num) {
+      const n = Number(num) || 0;
+      if (n > 0) return `+${n}`;
+      if (n < 0) return `−${Math.abs(n)}`;
+      return '0';
+    }
+
+    function isMeetingUnlocked(meetingId) {
+      if (!appState.agreedInstructions) return false;
+      if (meetingId === 1) return true;
+      return appState.completedMeetings.includes(meetingId - 1);
+    }
+
+    function isExamUnlocked() {
+      return appState.agreedInstructions && appState.completedMeetings.includes(3);
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      const palette = {
+        info: 'bg-slate-900 text-white border-sky-500/60',
+        success: 'bg-emerald-900 text-emerald-50 border-emerald-400',
+        warning: 'bg-sky-950 text-sky-50 border-sky-400'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `fade-in pointer-events-auto border rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold shadow-xl ${palette[type] || palette.info}`;
+      toast.textContent = message;
+
+      container.innerHTML = '';
+      container.appendChild(toast);
+
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        if (toast && toast.parentNode) {
+          toast.remove();
+        }
+      }, 3400);
+    }
+
+    function stopJumpAnimation() {
+      if (jumpAnimTimer) {
+        clearInterval(jumpAnimTimer);
+        jumpAnimTimer = null;
+      }
+      if (appState.labState) {
+        appState.labState.animStep = null;
+      }
+    }
+
+    function goHome() {
+      stopJumpAnimation();
+      appState.currentView = 'home';
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goInstructions() {
+      stopJumpAnimation();
+      appState.currentView = 'instructions';
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goAbout() {
+      stopJumpAnimation();
+      appState.currentView = 'about';
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleLockedClick(meetingId) {
+      if (!appState.agreedInstructions) {
+        goInstructions();
+        showToast('Silakan centang kotak persetujuan pada Petunjuk Penggunaan terlebih dahulu.', 'warning');
+        return;
+      }
+      showToast(`Selesaikan Misi Studi Kasus Pertemuan ${meetingId - 1} terlebih dahulu untuk membuka Pertemuan ${meetingId}.`, 'warning');
+    }
+
+    function handleLockedExamClick() {
+      if (!appState.agreedInstructions) {
+        goInstructions();
+        showToast('Silakan centang kotak persetujuan pada Petunjuk Penggunaan terlebih dahulu.', 'warning');
+        return;
+      }
+      showToast('Selesaikan seluruh pertemuan (Sub-Bab 1.1 s.d. 1.3) untuk membuka Ulangan & Refleksi Bab 1.', 'warning');
+    }
+
+    function openMeeting(meetingId, stage = 1) {
+      if (!isMeetingUnlocked(meetingId)) {
+        handleLockedClick(meetingId);
+        return;
+      }
+      stopJumpAnimation();
+      const meeting = MEETINGS_DATA.find(m => m.id === meetingId) || MEETINGS_DATA[0];
+      appState.currentView = 'meeting';
+      appState.currentMeetingId = meeting.id;
+      appState.currentStage = stage;
+      appState.labState = {
+        center: 0,
+        step: 1,
+        a: meeting.materi.defaultA,
+        b: meeting.materi.defaultB,
+        op: meeting.materi.defaultOp || '+',
+        animStep: null
+      };
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openExamAndReflection() {
+      if (!isExamUnlocked()) {
+        handleLockedExamClick();
+        return;
+      }
+      stopJumpAnimation();
+      appState.currentView = 'exam';
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setStage(stage) {
+      stopJumpAnimation();
+      appState.currentStage = stage;
+      saveState();
+      renderMeetingView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleAgreement(checked) {
+      appState.agreedInstructions = !!checked;
+      saveState();
+      updateHeaderAndNav();
+      if (appState.currentView === 'instructions') {
+        renderInstructionsPage();
+      }
+      if (appState.agreedInstructions) {
+        showToast('Persetujuan aktif! Pertemuan 1 (Sub-Bab 1.1) kini terbuka.', 'success');
+      }
+    }
+
+    function startFirstMeeting() {
+      if (!appState.agreedInstructions) {
+        showToast('Silakan centang kotak persetujuan terlebih dahulu sebelum memulai Pertemuan 1.', 'warning');
+        return;
+      }
+      openMeeting(1, 1);
+    }
+
+    function openResetModal() {
+      const modal = document.getElementById('resetModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('resetModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function confirmResetAllProgress() {
+      stopJumpAnimation();
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(LEGACY_STORAGE_KEY);
+      } catch (err) {
+        console.warn('Gagal menghapus penyimpanan lokal:', err);
+      }
+      appState = createInitialState();
+      closeResetModal();
+      renderApp();
+      showToast('Seluruh progres belajar di perangkat ini berhasil direset.', 'info');
+    }
+
+    function updateHeaderAndNav() {
+      const dotsEl = document.getElementById('headerProgressDots');
+      const textEl = document.getElementById('headerProgressText');
+      const navEl = document.getElementById('meetingNavBar');
+
+      const examDone = appState.examSubmitted && Boolean(appState.reflectionData?.savedAt);
+      const completedCount = appState.completedMeetings.length + (examDone ? 1 : 0);
+
+      if (dotsEl) {
+        const meetingDots = MEETINGS_DATA.map(m => {
+          const done = appState.completedMeetings.includes(m.id);
+          return `<span class="w-2.5 h-2.5 rounded-full ${done ? 'bg-emerald-400' : 'bg-sky-900 border border-sky-500/60'}"></span>`;
+        }).join('');
+        const examDot = `<span class="w-2.5 h-2.5 rounded-full ${examDone ? 'bg-emerald-400' : 'bg-sky-900 border border-sky-500/60'}"></span>`;
+        dotsEl.innerHTML = meetingDots + examDot;
+      }
+
+      if (textEl) {
+        textEl.textContent = `${completedCount}/4`;
+      }
+
+      if (navEl) {
+        const meetingButtons = MEETINGS_DATA.map(m => {
+          const unlocked = isMeetingUnlocked(m.id);
+          const done = appState.completedMeetings.includes(m.id);
+          const active = appState.currentView === 'meeting' && appState.currentMeetingId === m.id;
+
+          const baseClass = active
+            ? 'bg-emerald-500 text-white font-extrabold shadow-sm ring-2 ring-emerald-300/60'
+            : unlocked
+              ? 'bg-sky-800/90 hover:bg-sky-700 text-white font-bold border border-sky-600/50'
+              : 'bg-sky-950/60 text-sky-300/70 font-semibold border border-sky-800/50 cursor-not-allowed';
+
+          const handler = unlocked
+            ? `onclick="openMeeting(${m.id}, 1)"`
+            : `onclick="handleLockedClick(${m.id})"`;
+
+          const badge = done ? ' ✅' : !unlocked ? ' 🔒' : '';
+
+          return `
+            <button type="button" ${handler} class="w-full px-4 py-2 rounded-xl text-xs text-center transition cursor-pointer whitespace-nowrap ${baseClass}">
+              ${m.subtitle}: ${m.shortTitle}${badge}
+            </button>
+          `;
+        }).join('');
+
+        const examUnlocked = isExamUnlocked();
+        const examActive = appState.currentView === 'exam';
+        const examBtnClass = examActive
+          ? 'bg-emerald-500 text-white font-extrabold shadow-sm ring-2 ring-emerald-300/60'
+          : examUnlocked
+            ? 'bg-sky-800/90 hover:bg-sky-700 text-white font-bold border border-sky-600/50'
+            : 'bg-sky-950/60 text-sky-300/70 font-semibold border border-sky-800/50 cursor-not-allowed';
+        const examHandler = examUnlocked ? 'onclick="openExamAndReflection()"' : 'onclick="handleLockedExamClick()"';
+        const examBadge = examDone ? ' 🏅' : !examUnlocked ? ' 🔒' : '';
+
+        navEl.innerHTML = `
+          ${meetingButtons}
+          <button type="button" ${examHandler} class="w-full px-4 py-2 rounded-xl text-xs text-center transition cursor-pointer whitespace-nowrap ${examBtnClass}">
+            Ulangan &amp; Refleksi Bab 1${examBadge}
+          </button>
+        `;
+      }
+    }
+
+    function renderApp() {
+      updateHeaderAndNav();
+      if (appState.currentView === 'home') {
+        renderLandingHome();
+      } else if (appState.currentView === 'instructions') {
+        renderInstructionsPage();
+      } else if (appState.currentView === 'about') {
+        renderAboutPage();
+      } else if (appState.currentView === 'exam') {
+        if (!isExamUnlocked()) {
+          appState.currentView = 'instructions';
+          renderInstructionsPage();
+        } else {
+          renderExamAndReflectionView();
+        }
+      } else if (appState.currentView === 'meeting') {
+        if (!isMeetingUnlocked(appState.currentMeetingId)) {
+          appState.currentView = 'instructions';
+          renderInstructionsPage();
+        } else {
+          renderMeetingView();
+        }
+      } else {
+        appState.currentView = 'home';
+        renderLandingHome();
+      }
+    }
+
+    // =========================================================================
+    // HALAMAN UTAMA (BERANDA), PETUNJUK PENGGUNAAN, & PROFIL TENTANG WEB
+    // =========================================================================
+    function renderLandingHome() {
+      const mainEl = document.getElementById('appMain');
+      if (!mainEl) return;
+
+      const unlockedMeetings = MEETINGS_DATA.filter(m => isMeetingUnlocked(m.id)).length;
+      const unlockedCodes = MEETINGS_DATA.map(m => {
+        const done = appState.completedMeetings.includes(m.id);
+        return {
+          sub: m.subtitle,
+          word: done ? m.caseStudy.secretWord : '• • •',
+          done
+        };
+      });
+
+      mainEl.innerHTML = `
+        <div class="fade-in space-y-6">
+          <!-- Hero Beranda Utama KIBLAT -->
+          <section class="islamic-pattern text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-sky-500/40 relative overflow-hidden">
+            <div class="max-w-3xl space-y-4">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/25 border border-emerald-300/40 text-emerald-100 text-xs font-extrabold">
+                <span>🧭 Media Pembelajaran Matematika SMP/MTs Kelas VII</span>
+              </div>
+              <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                Selamat Datang di <span class="text-emerald-300">KIBLAT</span><br/>
+                <span class="text-lg sm:text-2xl font-bold text-sky-100">Kode Ilmu Bilangan Bulat</span>
+              </h2>
+              <p class="text-sm sm:text-base text-sky-50 leading-relaxed">
+                Pelajari konsep bilangan bulat dari −∞ hingga +∞ secara interaktif, tadabburi nilai-nilai Al-Qur'an di balik keseimbangan angka, jelajahi <strong>Laboratorium Garis Bilangan</strong> beserta misi praktiknya, dan kumpulkan setiap <strong>Kode Huruf Misi</strong> untuk merangkai kata kunci karakter pelajar amanah!
+              </p>
+
+              <div class="pt-2 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onclick="goInstructions()"
+                  class="px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-sm shadow-lg transition cursor-pointer"
+                >
+                  📖 Buka Petunjuk Penggunaan →
+                </button>
+                ${appState.agreedInstructions ? `
+                  <button
+                    type="button"
+                    onclick="openMeeting(${appState.currentMeetingId || 1}, 1)"
+                    class="px-5 py-3 rounded-2xl bg-white text-sky-900 hover:bg-sky-50 font-extrabold text-sm shadow transition cursor-pointer"
+                  >
+                    ▶ Lanjutkan Belajar (${MEETINGS_DATA.find(m => m.id === (appState.currentMeetingId || 1))?.shortTitle || 'Pertemuan 1'})
+                  </button>
+                ` : ''}
+                <button
+                  type="button"
+                  onclick="goAbout()"
+                  class="px-5 py-3 rounded-2xl bg-sky-900/80 hover:bg-sky-800 text-sky-100 border border-sky-400/40 font-bold text-sm transition cursor-pointer"
+                >
+                  ℹ️ Profil &amp; Tentang Web
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Ringkasan Peta Belajar & Lemari Kode Ilmu Perangkat Ini -->
+          <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 bg-white rounded-3xl border border-sky-200/80 shadow-sm p-6 space-y-4">
+              <div class="flex items-center justify-between gap-2 border-b border-sky-100 pb-3">
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Peta Pembelajaran Bab 1: Bilangan Bulat</h3>
+                  <p class="text-xs text-slate-600">Tersimpan otomatis di perangkat ini (${unlockedMeetings}/3 pertemuan terbuka)</p>
+                </div>
+                <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-sky-100 text-sky-800">Kelas VII</span>
+              </div>
+
+              <div class="space-y-3">
+                ${MEETINGS_DATA.map(m => {
+                  const unlocked = isMeetingUnlocked(m.id);
+                  const done = appState.completedMeetings.includes(m.id);
+                  return `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border ${done ? 'bg-emerald-50/70 border-emerald-300' : unlocked ? 'bg-sky-50/60 border-sky-200' : 'bg-slate-50 border-slate-200'}">
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg ${done ? 'bg-emerald-500 text-white' : 'bg-sky-600 text-white'}">
+                            ${m.subtitle}
+                          </span>
+                          <span class="text-xs font-bold text-slate-600">${m.shortTitle}</span>
+                          ${done ? '<span class="text-xs font-extrabold text-emerald-700">✅ Tuntas</span>' : !unlocked ? '<span class="text-xs font-semibold text-slate-500">🔒 Terkunci</span>' : ''}
+                        </div>
+                        <p class="text-sm font-bold text-slate-900 mt-1">${m.title}</p>
+                      </div>
+                      <button
+                        type="button"
+                        onclick="${unlocked ? `openMeeting(${m.id}, 1)` : `handleLockedClick(${m.id})`}"
+                        class="px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer shrink-0 ${unlocked ? 'bg-sky-600 hover:bg-sky-700 text-white shadow-xs' : 'bg-slate-200 text-slate-600'}"
+                      >
+                        ${done ? 'Ulangi Materi' : unlocked ? 'Mulai Belajar →' : 'Terkunci'}
+                      </button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Lemari Kode Ilmu yang Terbuka -->
+            <div class="bg-white rounded-3xl border border-sky-200/80 shadow-sm p-6 flex flex-col justify-between space-y-5">
+              <div class="space-y-3">
+                <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                  🔐 Brankas Kode Ilmu
+                </span>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Kata Kunci Karakter</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Selesaikan setiap tantangan studi kasus pada Tahap 4 di tiap pertemuan untuk membuka potongan huruf dan merangkai 3 kata kunci utama.
+                </p>
+
+                <div class="space-y-2.5 pt-1">
+                  ${unlockedCodes.map(item => `
+                    <div class="flex items-center justify-between px-4 py-3 rounded-2xl border ${item.done ? 'bg-emerald-50 border-emerald-300' : 'bg-sky-50/50 border-sky-200'}">
+                      <span class="text-xs font-bold text-slate-700">${item.sub}</span>
+                      <span class="text-sm font-extrabold tracking-widest ${item.done ? 'text-emerald-700' : 'text-slate-400'}">
+                        ${item.word}
+                      </span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5 text-xs text-slate-700">
+                <strong class="text-sky-800">💾 Penyimpanan Perangkat:</strong> Progres belajarmu tersimpan otomatis di browser perangkat ini sehingga dapat dilanjutkan kapan saja.
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderInstructionsPage() {
+      const mainEl = document.getElementById('appMain');
+      if (!mainEl) return;
+
+      const unlockedCount = MEETINGS_DATA.filter(m => isMeetingUnlocked(m.id)).length;
+
+      mainEl.innerHTML = `
+        <div class="fade-in space-y-6">
+          <section class="islamic-subtle-bg bg-white rounded-3xl border border-sky-200/80 shadow-sm p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-sky-100 pb-6">
+              <div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-sky-800">
+                  📖 Panduan Lengkap Penggunaan KIBLAT
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
+                  Petunjuk Penggunaan Web KIBLAT
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 mt-1">
+                  Ikuti panduan langkah demi langkah berikut agar kamu dapat menggunakan seluruh fitur pembelajaran <strong>Bab 1: Bilangan Bulat</strong> secara optimal.
+                </p>
+              </div>
+              <div class="bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-3 text-right shrink-0">
+                <p class="text-xs font-bold text-emerald-700">Pertemuan Terbuka</p>
+                <p class="text-2xl font-extrabold text-emerald-900">${unlockedCount} / ${MEETINGS_DATA.length}</p>
+              </div>
+            </div>
+
+            <!-- Bagian 1: Mengenal Tombol & Area Navigasi -->
+            <div class="space-y-3">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                <span class="w-7 h-7 rounded-xl bg-sky-600 text-white text-xs font-extrabold flex items-center justify-center">1</span>
+                Mengenal Area Header &amp; Navigasi Atas
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="rounded-2xl bg-sky-50/70 border border-sky-200 p-4 space-y-1">
+                  <p class="text-xs font-extrabold text-sky-800">🏠 Beranda &amp; ℹ️ Tentang</p>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    Tombol <strong>Beranda</strong> menampilkan ringkasan peta belajar dan brankas kata kunci, sedangkan <strong>Tentang</strong> berisi profil pembuat dan referensi.
+                  </p>
+                </div>
+                <div class="rounded-2xl bg-sky-50/70 border border-sky-200 p-4 space-y-1">
+                  <p class="text-xs font-extrabold text-sky-800">📊 Indikator Progres (0/4)</p>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    Menunjukkan jumlah bagian yang sudah tuntas (3 Sub-Bab + 1 Ulangan &amp; Refleksi) dengan status <strong>💾 Tersimpan</strong> otomatis di perangkatmu.
+                  </p>
+                </div>
+                <div class="rounded-2xl bg-sky-50/70 border border-sky-200 p-4 space-y-1">
+                  <p class="text-xs font-extrabold text-sky-800">🔒 Status Gembok Sub-Bab</p>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    Bilah navigasi biru tua di bawah header berisi menu <strong>Sub-Bab 1.1, 1.2, 1.3</strong>, dan <strong>Ulangan &amp; Refleksi</strong> yang terbuka secara berurutan.
+                  </p>
+                </div>
+                <div class="rounded-2xl bg-sky-50/70 border border-sky-200 p-4 space-y-1">
+                  <p class="text-xs font-extrabold text-sky-800">↺ Reset Progres (Footer)</p>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    Jika ingin mengulang belajar dari nol pada perangkat yang sama, gunakan tombol <strong>Reset Progres</strong> di bagian bawah halaman.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bagian 2: Alur Belajar 4 Tahap di Setiap Pertemuan -->
+            <div class="space-y-3">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                <span class="w-7 h-7 rounded-xl bg-sky-600 text-white text-xs font-extrabold flex items-center justify-center">2</span>
+                Alur Belajar 4 Tahap di Setiap Pertemuan
+              </h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-white border border-sky-200 p-4 flex items-start gap-3">
+                  <span class="px-2.5 py-1 rounded-xl bg-sky-100 text-sky-800 font-extrabold text-xs shrink-0">Tahap 1</span>
+                  <div>
+                    <h4 class="text-sm font-extrabold text-slate-900">Apersepsi &amp; Tadabbur Ayat Al-Qur'an</h4>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                      Bacalah ayat Al-Qur'an, terjemahan, serta <strong>Jembatan Makna ke Matematika</strong> untuk memahami hubungan antara keseimbangan timbangan/amal dengan bilangan positif, nol, dan negatif.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="rounded-2xl bg-white border border-sky-200 p-4 flex items-start gap-3">
+                  <span class="px-2.5 py-1 rounded-xl bg-sky-100 text-sky-800 font-extrabold text-xs shrink-0">Tahap 2</span>
+                  <div>
+                    <h4 class="text-sm font-extrabold text-slate-900">Materi, Lab Garis Bilangan &amp; Misi Eksplorasi</h4>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                      Ubah angka sesukamu (positif maupun negatif), pilih <strong>Skala Interval (×1 s.d. ×100)</strong>, geser sumbu ke arah <strong>−∞ / +∞</strong>, putar animasi loncatan, lalu kerjakan <strong>Misi Praktik Laboratorium</strong> di bawahnya.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="rounded-2xl bg-white border border-sky-200 p-4 flex items-start gap-3">
+                  <span class="px-2.5 py-1 rounded-xl bg-sky-100 text-sky-800 font-extrabold text-xs shrink-0">Tahap 3</span>
+                  <div>
+                    <h4 class="text-sm font-extrabold text-slate-900">Latihan Pemanasan Bertahap</h4>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                      Kerjakan 3 soal pemanasan sebelum masuk ke studi kasus. Jika jawabanmu belum tepat, kamu bisa langsung mencoba opsi lain hingga menemukan jawaban benar beserta pembahasannya.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="rounded-2xl bg-white border border-emerald-200 p-4 flex items-start gap-3">
+                  <span class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800 font-extrabold text-xs shrink-0">Tahap 4</span>
+                  <div>
+                    <h4 class="text-sm font-extrabold text-slate-900">Misi Studi Kasus &amp; Pengumpulan Kode Huruf</h4>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                      Selesaikan 3 soal cerita kontekstual. Setiap soal benar membuka <strong>1 potongan kode huruf</strong> yang akan terangkai menjadi kata kunci karakter (<strong>JUJUR</strong>, <strong>TELITI</strong>, <strong>AMANAH</strong>) beserta kata mutiara penyemangat.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bagian 3: Ulangan Akhir & Penyimpanan Otomatis -->
+            <div class="rounded-2xl bg-sky-50/80 border border-sky-200 p-5 space-y-2">
+              <h3 class="text-sm sm:text-base font-extrabold text-sky-900">
+                3. Ulangan Akhir Bab 1, Refleksi Diri &amp; Penyimpanan Otomatis
+              </h3>
+              <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1.5 leading-relaxed">
+                <li><strong>Syarat Buka Ulangan Akhir:</strong> Menu <em>Ulangan &amp; Refleksi Bab 1</em> akan terbuka otomatis setelah kamu menuntaskan ketiga misi studi kasus (Sub-Bab 1.1 hingga 1.3).</li>
+                <li><strong>Penilaian &amp; Kartu Capaian:</strong> Jawab 10 soal pilihan ganda pada Ulangan Akhir untuk melihat skor serta pembahasan tiap nomor, lalu isi form <em>Muhasabah &amp; Refleksi Diri</em> untuk mencetak <strong>Kartu Capaian Ketuntasan Bab 1</strong>.</li>
+                <li><strong>Tersimpan Otomatis di Perangkat:</strong> Semua progresmu disimpan otomatis di browser perangkat ini sehingga kamu bisa menutup halaman dan melanjutkannya lagi kapan saja.</li>
+              </ul>
+            </div>
+
+            <!-- Kotak Persetujuan & Tombol Mulai -->
+            <div class="bg-emerald-50/90 border border-emerald-300 rounded-2xl p-5">
+              <label class="flex items-start gap-3 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  id="agreeCheckbox"
+                  ${appState.agreedInstructions ? 'checked' : ''}
+                  onchange="toggleAgreement(this.checked)"
+                  class="mt-1 w-5 h-5 rounded accent-emerald-600 cursor-pointer shrink-0"
+                />
+                <span class="text-sm font-semibold text-slate-900">
+                  Saya sudah membaca dan memahami seluruh petunjuk penggunaan aplikasi <strong>KIBLAT (Kode Ilmu Bilangan Bulat)</strong> di atas, dan siap belajar secara jujur, teliti, serta amanah.
+                </span>
+              </label>
+
+              <div class="mt-4 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  id="btnStartMeeting1"
+                  onclick="startFirstMeeting()"
+                  ${appState.agreedInstructions ? '' : 'disabled aria-disabled="true"'}
+                  class="px-5 py-2.5 rounded-xl font-extrabold text-sm transition ${
+                    appState.agreedInstructions
+                      ? 'bg-emerald-500 hover:bg-emerald-600 text-white shadow cursor-pointer'
+                      : 'bg-slate-200 text-slate-400 border border-slate-300 cursor-not-allowed opacity-75'
+                  }"
+                >
+                  ${appState.agreedInstructions ? 'Mulai Pertemuan 1 (Sub-Bab 1.1) →' : '🔒 Mulai Pertemuan 1 (Sub-Bab 1.1)'}
+                </button>
+                <button
+                  type="button"
+                  onclick="goHome()"
+                  class="px-4 py-2.5 rounded-xl bg-white border border-sky-200 hover:bg-sky-50 text-sky-800 font-bold text-sm transition cursor-pointer"
+                >
+                  ← Kembali ke Beranda
+                </button>
+              </div>
+              <p id="agreementStatusHint" class="mt-2.5 text-xs font-semibold ${appState.agreedInstructions ? 'text-emerald-800' : 'text-amber-800'}">
+                ${appState.agreedInstructions
+                  ? '✅ Persetujuan telah dicentang: tombol "Mulai Pertemuan 1 (Sub-Bab 1.1) →" kini aktif dan bisa diklik.'
+                  : '🔒 Tombol mulai masih terkunci. Silakan centang kotak persetujuan di atas terlebih dahulu.'}
+              </p>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderAboutPage() {
+      const mainEl = document.getElementById('appMain');
+      if (!mainEl) return;
+
+      mainEl.innerHTML = `
+        <div class="fade-in space-y-6">
+          <section class="bg-white rounded-3xl border border-sky-200/80 shadow-sm p-6 sm:p-8 space-y-6">
+            <div class="border-b border-sky-100 pb-5">
+              <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-sky-800">
+                ℹ️ Profil &amp; Tentang Media Pembelajaran
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
+                KIBLAT — Kode Ilmu Bilangan Bulat
+              </h2>
+              <p class="text-sm text-slate-600 mt-1">
+                Media Pembelajaran Interaktif Matematika Kelas VII SMP/MTs Terintegrasi Nilai-Nilai Keislaman
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="rounded-2xl bg-sky-50/70 border border-sky-200 p-5 space-y-2.5">
+                <h3 class="text-base font-extrabold text-sky-900">Deskripsi Aplikasi</h3>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <strong>KIBLAT (Kode Ilmu Bilangan Bulat)</strong> adalah media pembelajaran web interaktif yang dirancang untuk membantu siswa kelas VII memahami konsep dan operasi bilangan bulat secara visual, kontekstual, dan bernilai karakter Islami. Melalui tadabbur ayat Al-Qur'an, simulasi garis bilangan dari −∞ hingga +∞ beserta misi eksplorasi laboratorium, serta misi studi kasus berhadiah kode huruf, siswa diajak menumbuhkan sikap <strong>Jujur, Teliti, dan Amanah</strong>.
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-5 space-y-2.5">
+                <h3 class="text-base font-extrabold text-emerald-900">Informasi Pengembangan &amp; Akademik</h3>
+                <ul class="text-xs sm:text-sm text-slate-800 space-y-1.5">
+                  <li><strong>Pengembang:</strong> Najwa Nayla Aliansyah</li>
+                  <li><strong>NIM / Kelas:</strong> 1242050042 / 7C</li>
+                  <li><strong>Tujuan Pembuatan:</strong> Tugas Akhir Mata Kuliah <em>Integrasi Pendidikan Matematika dan Islam</em></li>
+                  <li><strong>Dosen Pengampu:</strong> Dr. Riva Lesta Ariany, M.Pd</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-2">
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Daftar Referensi</h3>
+              <ol class="list-decimal list-inside text-xs sm:text-sm text-slate-700 space-y-1.5 leading-relaxed">
+                <li>Susanto, Dicky, dkk. (2022). <em>Matematika untuk SMP/MTs Kelas VII</em>. Jakarta: Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi Republik Indonesia.</li>
+                <li>Kementerian Agama Republik Indonesia. <em>Al-Qur'an dan Terjemahannya</em> (QS. Al-Muthaffifin: 1–3, QS. Az-Zalzalah: 7–8, dan QS. Al-Baqarah: 261).</li>
+              </ol>
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <button type="button" onclick="goHome()" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm shadow transition cursor-pointer">
+                ← Kembali ke Beranda
+              </button>
+              <button type="button" onclick="goInstructions()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs sm:text-sm shadow transition cursor-pointer">
+                Buka Petunjuk Penggunaan →
+              </button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAMPILAN PERTEMUAN (4 TAHAP PEMBELAJARAN) & TAHAP 4: MISI STUDI KASUS
+    // =========================================================================
+    function renderMeetingView() {
+      const mainEl = document.getElementById('appMain');
+      if (!mainEl) return;
+
+      const meeting = MEETINGS_DATA.find(m => m.id === appState.currentMeetingId) || MEETINGS_DATA[0];
+      const stage = Math.max(1, Math.min(4, Number(appState.currentStage) || 1));
+      const isCompleted = appState.completedMeetings.includes(meeting.id);
+
+      let stageContentHtml = '';
+      if (stage === 1) stageContentHtml = renderStage1Apersepsi(meeting);
+      else if (stage === 2) stageContentHtml = renderStage2MateriAndLine(meeting);
+      else if (stage === 3) stageContentHtml = renderStage3Warmup(meeting);
+      else stageContentHtml = renderStage4CaseStudy(meeting);
+
+      mainEl.innerHTML = `
+        <div class="space-y-6">
+          <!-- Header Pertemuan & Stepper 4 Tahap -->
+          <div class="bg-white rounded-3xl border border-sky-200/80 shadow-sm p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-sky-800">
+                    ${meeting.subtitle} · ${meeting.shortTitle}
+                  </span>
+                  <span class="text-xs font-bold px-3 py-1 rounded-full ${isCompleted ? 'bg-emerald-100 text-emerald-800' : 'bg-sky-50 text-sky-700 border border-sky-200'}">
+                    ${isCompleted ? `✅ Tuntas (Kode: ${meeting.caseStudy.secretWord})` : '⏳ Dalam Proses'}
+                  </span>
+                </div>
+                <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-2">${meeting.title}</h2>
+              </div>
+            </div>
+
+            <!-- Navigasi 4 Tahap -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 pt-1">
+              ${STAGE_LABELS.map(st => {
+                const active = st.id === stage;
+                return `
+                  <button
+                    type="button"
+                    onclick="setStage(${st.id})"
+                    class="text-left px-3.5 py-2.5 rounded-2xl border transition cursor-pointer ${
+                      active
+                        ? 'bg-sky-600 border-sky-700 text-white shadow-xs'
+                        : 'bg-sky-50/70 border-sky-200 hover:bg-sky-100 text-slate-800'
+                    }"
+                  >
+                    <p class="text-[11px] font-extrabold uppercase ${active ? 'text-sky-100' : 'text-sky-700'}">${st.short}</p>
+                    <p class="text-xs font-bold truncate mt-0.5">${st.name}</p>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          ${stageContentHtml}
+        </div>
+      `;
+    }
+
+    function renderStage4CaseStudy(meeting) {
+      const cs = meeting.caseStudy;
+      const solvedCount = cs.tasks.filter(t => appState.caseProgress[t.id]?.solved).length;
+      const allSolved = solvedCount === cs.tasks.length;
+
+      return `
+        <section class="fade-in space-y-6">
+          <div class="bg-white rounded-3xl border border-sky-200/80 shadow-sm p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-start justify-between gap-4 border-b border-sky-100 pb-4">
+              <div>
+                <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                  🔐 Tahap 4 · Misi Studi Kasus &amp; Kode Huruf
+                </span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-2">${cs.title}</h3>
+              </div>
+
+              <!-- Papan Kode Huruf Misi -->
+              <div class="bg-sky-950 text-white rounded-2xl px-4 py-3 border border-sky-700 text-center">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-sky-300 mb-1.5">Kode Ilmu Terkumpul (${solvedCount}/${cs.tasks.length})</p>
+                <div class="flex items-center justify-center gap-2">
+                  ${cs.tasks.map(t => {
+                    const unlocked = appState.caseProgress[t.id]?.solved;
+                    return `
+                      <span class="min-w-[2.5rem] px-2.5 py-1.5 rounded-xl font-extrabold text-sm tracking-wider border ${
+                        unlocked
+                          ? 'bg-emerald-500 border-emerald-300 text-white shadow'
+                          : 'bg-sky-900 border-sky-700 text-sky-400'
+                      }">
+                        ${unlocked ? t.codePiece : '?'}
+                      </span>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Cerita Kontekstual Siswa SMP -->
+            <div class="bg-sky-50/80 border border-sky-200 rounded-2xl p-5 space-y-3">
+              <p class="text-sm text-slate-800 leading-relaxed">${cs.story}</p>
+              <div class="bg-white border border-emerald-200 rounded-xl p-3.5 text-xs sm:text-sm text-emerald-950">
+                <strong class="text-emerald-700">🌿 Nilai Karakter Islami:</strong> ${cs.islamicValue}
+              </div>
+            </div>
+
+            <!-- Daftar Tantangan Studi Kasus -->
+            <div class="space-y-4">
+              ${cs.tasks.map((task, idx) => {
+                const attempt = appState.caseProgress[task.id] || { wrongOptions: [], solved: false };
+                return `
+                  <div class="rounded-2xl border p-5 ${attempt.solved ? 'bg-emerald-50/70 border-emerald-300' : 'bg-white border-sky-200'}">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-sky-600 text-white">
+                        Misi ${idx + 1} · Hadiah Kode: ${attempt.solved ? `"${task.codePiece}"` : '🔒 Terkunci'}
+                      </span>
+                      ${attempt.solved ? '<span class="text-xs font-extrabold text-emerald-700">✅ Kode Terbuka</span>' : ''}
+                    </div>
+                    <p class="text-sm sm:text-base font-bold text-slate-900 mt-1">${task.prompt}</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
+                      ${task.options.map((opt, optIdx) => {
+                        const isWrong = attempt.wrongOptions.includes(optIdx);
+                        const isCorrect = attempt.solved && optIdx === task.correctIndex;
+                        let btnClass = 'bg-sky-50/50 border-sky-200 hover:border-sky-500 text-slate-900';
+                        if (isCorrect) btnClass = 'bg-emerald-500 border-emerald-600 text-white font-extrabold';
+                        else if (isWrong) btnClass = 'bg-rose-50 border-rose-300 text-rose-700 line-through opacity-80';
+
+                        return `
+                          <button
+                            type="button"
+                            onclick="answerCaseTask(${meeting.id}, '${task.id}', ${optIdx}, ${task.correctIndex})"
+                            ${attempt.solved ? 'disabled' : ''}
+                            class="text-left px-4 py-3 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer ${btnClass}"
+                          >
+                            <span class="font-extrabold mr-2">${String.fromCharCode(65 + optIdx)}.</span>${opt}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+
+                    ${attempt.solved ? `
+                      <div class="mt-3.5 bg-white border border-emerald-200 rounded-xl p-3.5 text-xs sm:text-sm text-emerald-950">
+                        <strong class="text-emerald-700">🔓 Pembahasan &amp; Kode Huruf:</strong> ${task.feedback}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- KARTU KATA MUTIARA & PENYEMANGAT SAAT KATA KUNCI TERBUKA UTUH -->
+            ${allSolved ? `
+              <div class="fade-in islamic-pattern text-white rounded-3xl p-6 sm:p-7 border-2 border-emerald-400 shadow-lg space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500 text-white">
+                      ✨ Kode Ilmu Berhasil Dirangkai!
+                    </span>
+                    <h4 class="text-2xl sm:text-3xl font-extrabold tracking-widest text-emerald-300 mt-2">
+                      ${cs.secretWord}
+                    </h4>
+                  </div>
+                  ${meeting.id < 3 ? `
+                    <button
+                      type="button"
+                      onclick="openMeeting(${meeting.id + 1}, 1)"
+                      class="px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs sm:text-sm shadow-md transition cursor-pointer"
+                    >
+                      Lanjut ke Pertemuan ${meeting.id + 1} →
+                    </button>
+                  ` : `
+                    <button
+                      type="button"
+                      onclick="openExamAndReflection()"
+                      class="px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs sm:text-sm shadow-md transition cursor-pointer"
+                    >
+                      Buka Ulangan Akhir &amp; Refleksi Bab 1 →
+                    </button>
+                  `}
+                </div>
+
+                <blockquote class="bg-sky-950/70 border border-emerald-400/50 rounded-2xl p-4 text-sm sm:text-base italic text-white leading-relaxed">
+                  ${cs.motivationalQuote}
+                </blockquote>
+                <p class="text-xs sm:text-sm font-semibold text-emerald-200">
+                  ${cs.motivationalSub}
+                </p>
+              </div>
+            ` : ''}
+
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-sky-100">
+              <button type="button" onclick="setStage(3)" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm cursor-pointer">
+                ← Tahap 3: Latihan Pemanasan
+              </button>
+              <span class="text-xs text-slate-500">
+                ${allSolved ? 'Sub-bab ini telah selesai dan tersimpan otomatis.' : 'Selesaikan semua misi di atas untuk membuka kata kunci & pertemuan berikutnya.'}
+              </span>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // TAHAP 1: APERSEPSI & TADABBUR AYAT AL-QUR'AN
+    // -------------------------------------------------------------------------
+    function renderStage1Apersepsi(meeting) {
+      return `
+        <section class="fade-in space-y-6">
+          <div class="bg-white rounded-3xl border border-sky-200/80 shadow-sm p-6 sm:p-8 space-y-6">
+            <div class="border-b border-sky-100 pb-4">
+              <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-sky-700">
+                🌙 Tahap 1 · Apersepsi &amp; Tadabbur Nilai Islam
+              </span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-2">${meeting.apersepsi.headline}</h3>
+            </div>
+
+            <!-- Kartu Ayat Al-Qur'an & Jembatan Makna -->
+            <div class="islamic-pattern text-white rounded-3xl p-6 sm:p-7 space-y-4 shadow-md">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500 text-white">
+                  📖 Tadabbur ${meeting.quran.surah}
+                </span>
+                <span class="text-xs text-sky-100 font-semibold">Integrasi Matematika &amp; Islam</span>
+              </div>
+              <p dir="rtl" class="font-arabic text-2xl sm:text-3xl leading-loose text-right text-white bg-sky-950/50 rounded-2xl p-4 border border-sky-400/30">
+                ${meeting.quran.arabic}
+              </p>
+              <div class="space-y-1.5">
+                <p class="text-xs sm:text-sm text-sky-50 italic leading-relaxed">
+                  ${meeting.quran.translation}
+                </p>
+                <p class="text-xs font-extrabold text-emerald-300">
+                  📌 Sumber Ayat: ${meeting.quran.sourceLabel || meeting.quran.surah}
+                </p>
+              </div>
+              <div class="bg-sky-950/75 border border-emerald-400/50 rounded-2xl p-4 space-y-1">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">
+                  🔗 Tadabbur &amp; Jembatan Makna ke Matematika
+                </p>
+                <p class="text-xs sm:text-sm text-white leading-relaxed">
+                  ${meeting.quran.bridge}
+                </p>
+              </div>
+            </div>
+
+            <!-- Narasi Kontekstual -->
+            <div class="bg-sky-50/80 border border-sky-200 rounded-2xl p-5 space-y-3">
+              <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Konteks Sehari-hari</h4>
+              <p class="text-sm text-slate-700 leading-relaxed">${meeting.apersepsi.story}</p>
+              <ul class="space-y-2 pt-1">
+                ${meeting.apersepsi.points.map(pt => `
+                  <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-800">
+                    <span class="w-5 h-5 rounded-full bg-emerald-500 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                    <span>${pt}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div class="pt-2 flex items-center justify-between gap-3 border-t border-sky-100">
+              <button type="button" onclick="goInstructions()" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm cursor-pointer">
+                ← Petunjuk
+              </button>
+              <button type="button" onclick="setStage(2)" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm shadow transition cursor-pointer">
+                Lanjut ke Tahap 2: Lab Garis Bilangan →
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // TAHAP 2: RINGKASAN MATERI & LABORATORIUM GARIS BILANGAN INTERAKTIF
+    // -------------------------------------------------------------------------
+    function renderStage2MateriAndLine(meeting) {
+      const lab = appState.labState;
+      const labType = meeting.materi.labType;
+      const step = Math.max(1, Number(lab.step) || 1);
+      const center = Number(lab.center) || 0;
+      const a = Number(lab.a) || 0;
+      const b = Number(lab.b) || 0;
+      const op = lab.op || '+';
+
+      let resultValue = a;
+      let summaryFormula = '';
+      if (labType === 'compare') {
+        const cmpSymbol = a > b ? '>' : a < b ? '<' : '=';
+        summaryFormula = `${formatSigned(a)}  ${cmpSymbol}  ${formatSigned(b)}`;
+      } else if (labType === 'addsub') {
+        resultValue = op === '+' ? a + b : a - b;
+        summaryFormula = `${formatSigned(a)} ${op} (${formatSigned(b)}) = ${formatSigned(resultValue)}`;
+      } else if (labType === 'muldiv') {
+        if (op === '×') {
+          resultValue = a * b;
+          summaryFormula = `${formatSigned(a)} × (${formatSigned(b)}) = ${formatSigned(resultValue)}`;
+        } else {
+          const safeB = b === 0 ? 1 : b;
+          resultValue = Math.trunc(a / safeB);
+          summaryFormula = `${formatSigned(a)} ÷ (${formatSigned(safeB)}) = ${formatSigned(resultValue)}`;
+        }
+      }
+
+      const svgHtml = buildSvgNumberLine({
+        labType,
+        center,
+        step,
+        a,
+        b,
+        op,
+        resultValue,
+        animStep: lab.animStep
+      });
+
+      return `
+        <section class="fade-in space-y-6">
+          <!-- Ringkasan Konsep -->
+          <div class="bg-white rounded-3xl border border-sky-200/80 shadow-sm p-6 sm:p-8 space-y-4">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-sky-700">
+              📐 Tahap 2 · Ringkasan Materi &amp; Laboratorium Garis Bilangan
+            </span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Konsep Kunci ${meeting.subtitle}</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              ${meeting.materi.summary.map((item, idx) => `
+                <div class="rounded-2xl bg-sky-50/70 border border-sky-200 p-4">
+                  <span class="text-xs font-extrabold text-sky-700">Poin ${idx + 1}</span>
+                  <p class="text-xs sm:text-sm text-slate-800 mt-1 leading-relaxed">${item}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Laboratorium Garis Bilangan Tak Hingga -->
+          <div class="bg-white rounded-3xl border border-sky-200/80 shadow-sm p-6 sm:p-8 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sky-100 pb-4">
+              <div>
+                <h4 class="text-base sm:text-lg font-extrabold text-slate-900">
+                  🧭 Laboratorium Garis Bilangan (−∞ s.d. +∞)
+                </h4>
+                <p class="text-xs text-slate-600 mt-0.5">
+                  Atur skala interval, geser tampilan menuju −∞ atau +∞, dan jalankan animasi busur loncatan.
+                </p>
+              </div>
+              <div class="px-4 py-2 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-900 font-extrabold text-sm sm:text-base">
+                ${summaryFormula}
+              </div>
+            </div>
+
+            <!-- Kontrol Skala & Geser Sumbu -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-sky-50/80 border border-sky-200 rounded-2xl p-3.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-bold text-slate-700 mr-1">Skala Interval:</span>
+                ${[1, 5, 10, 50, 100].map(s => `
+                  <button
+                    type="button"
+                    onclick="updateLabScale(${s})"
+                    class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer ${step === s ? 'bg-sky-600 text-white shadow-xs' : 'bg-white border border-sky-200 text-sky-800 hover:bg-sky-100'}"
+                  >
+                    ×${s}
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="panLabCenter(${-step * 5})" class="px-2.5 py-1 rounded-lg bg-white border border-sky-200 hover:bg-sky-100 text-xs font-bold text-slate-800 cursor-pointer">
+                  ← Geser ke −∞
+                </button>
+                <button type="button" onclick="focusLabOnResult(${labType === 'compare' ? a : resultValue})" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">
+                  🎯 Fokus Titik
+                </button>
+                <button type="button" onclick="panLabCenter(${step * 5})" class="px-2.5 py-1 rounded-lg bg-white border border-sky-200 hover:bg-sky-100 text-xs font-bold text-slate-800 cursor-pointer">
+                  Geser ke +∞ →
+                </button>
+              </div>
+            </div>
+
+            <!-- Input Nilai Bilangan -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="bg-sky-50/60 border border-sky-200 rounded-2xl p-3.5">
+                <label class="block text-xs font-extrabold text-sky-800 mb-1">
+                  ${labType === 'compare' ? 'Bilangan Pertama (Titik A)' : labType === 'muldiv' && op === '×' ? 'Banyak Kelompok / Lompatan (a)' : 'Bilangan Pertama (Awal)'}
+                </label>
+                <input
+                  type="number"
+                  value="${a}"
+                  onchange="updateLabValue('a', this.value)"
+                  class="w-full rounded-xl border border-sky-300 bg-white px-3 py-2 text-sm font-extrabold text-slate-900 focus:outline-none focus:border-sky-600"
+                />
+              </div>
+
+              ${labType !== 'compare' ? `
+                <div class="bg-sky-50/60 border border-sky-200 rounded-2xl p-3.5">
+                  <label class="block text-xs font-extrabold text-sky-800 mb-1">Operasi</label>
+                  <div class="grid grid-cols-2 gap-2">
+                    ${(labType === 'addsub' ? ['+', '−'] : ['×', '÷']).map(symbol => `
+                      <button
+                        type="button"
+                        onclick="updateLabValue('op', '${symbol}')"
+                        class="py-2 rounded-xl font-extrabold text-sm border transition cursor-pointer ${op === symbol ? 'bg-sky-600 text-white border-sky-700' : 'bg-white text-slate-800 border-sky-200 hover:bg-sky-100'}"
+                      >
+                        ${symbol}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              <div class="bg-sky-50/60 border border-sky-200 rounded-2xl p-3.5">
+                <label class="block text-xs font-extrabold text-sky-800 mb-1">
+                  ${labType === 'compare' ? 'Bilangan Kedua (Titik B)' : 'Bilangan Kedua (b)'}
+                </label>
+                <input
+                  type="number"
+                  value="${b}"
+                  onchange="updateLabValue('b', this.value)"
+                  class="w-full rounded-xl border border-sky-300 bg-white px-3 py-2 text-sm font-extrabold text-slate-900 focus:outline-none focus:border-sky-600"
+                />
+              </div>
+            </div>
+
+            <!-- Area Visualisasi Garis Bilangan SVG -->
+            <div class="rounded-2xl border border-sky-200 bg-sky-50/40 p-2 sm:p-4 overflow-x-auto">
+              ${svgHtml}
+            </div>
+
+            <!-- Tombol Putar Animasi Loncatan -->
+            ${labType !== 'compare' ? `
+              <div class="flex flex-wrap items-center justify-between gap-3 bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4">
+                <p class="text-xs sm:text-sm text-emerald-950 font-semibold">
+                  Lihat pergerakan busur loncatan langkah demi langkah dari titik awal menuju hasil akhir!
+                </p>
+                <button
+                  type="button"
+                  onclick="startJumpAnimation()"
+                  class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs sm:text-sm shadow transition cursor-pointer shrink-0"
+                >
+                  ▶ Putar Animasi Loncatan
+                </button>
+              </div>
+            ` : ''}
+
+            <!-- MISI PRAKTIK EKSPLORASI LABORATORIUM GARIS BILANGAN -->
+            ${renderLabPracticeCard(meeting, lab)}
+
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-sky-100">
+              <button type="button" onclick="setStage(1)" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm cursor-pointer">
+                ← Tahap 1: Apersepsi
+              </button>
+              <button type="button" onclick="setStage(3)" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm shadow transition cursor-pointer">
+                Lanjut ke Tahap 3: Latihan Pemanasan →
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function isLabConfiguredForChallenge(ch, lab) {
+      const aMatch = Number(lab.a) === Number(ch.targetA);
+      const bMatch = Number(lab.b) === Number(ch.targetB);
+      const opMatch = ch.targetOp ? lab.op === ch.targetOp : true;
+      const stepMatch = ch.targetStep ? Number(lab.step) === Number(ch.targetStep) : true;
+      return aMatch && bMatch && opMatch && stepMatch;
+    }
+
+    function applyLabChallengePreset(challengeId) {
+      const meeting = MEETINGS_DATA.find(m => m.id === appState.currentMeetingId) || MEETINGS_DATA[0];
+      const ch = (meeting.materi.labChallenges || []).find(item => item.id === challengeId);
+      if (!ch) return;
+
+      stopJumpAnimation();
+      if (typeof ch.targetStep === 'number') {
+        appState.labState.step = ch.targetStep;
+      }
+      if (typeof ch.targetA === 'number') {
+        appState.labState.a = ch.targetA;
+      }
+      if (typeof ch.targetB === 'number') {
+        appState.labState.b = ch.targetB;
+      }
+      if (ch.targetOp) {
+        appState.labState.op = ch.targetOp;
+      }
+
+      const step = Math.max(1, Number(appState.labState.step) || 1);
+      let focusTarget = Number(appState.labState.a) || 0;
+      if (ch.checkType === 'addsub') {
+        focusTarget = ch.targetOp === '+' ? ch.targetA + ch.targetB : ch.targetA - ch.targetB;
+      } else if (ch.checkType === 'muldiv') {
+        focusTarget = ch.targetOp === '×' ? ch.targetA * ch.targetB : Math.trunc(ch.targetA / (ch.targetB || 1));
+      }
+      appState.labState.center = Math.round(focusTarget / step) * step;
+
+      saveState();
+      renderMeetingView();
+      if (ch.checkType !== 'compare') {
+        startJumpAnimation();
+      } else {
+        showToast('Parameter laboratorium telah disetel! Amati posisi titik pada garis bilangan.', 'info');
+      }
+    }
+
+    function answerLabChallenge(challengeId, selectedIdx, correctIdx) {
+      if (!appState.labChallengeProgress[challengeId]) {
+        appState.labChallengeProgress[challengeId] = { wrongOptions: [], solved: false };
+      }
+      const attempt = appState.labChallengeProgress[challengeId];
+      if (attempt.solved) return;
+
+      if (selectedIdx === correctIdx) {
+        attempt.solved = true;
+        showToast('Eksplorasi laboratorium berhasil! Pengamatanmu tepat.', 'success');
+      } else {
+        if (!attempt.wrongOptions.includes(selectedIdx)) {
+          attempt.wrongOptions.push(selectedIdx);
+        }
+        showToast('Belum tepat—coba atur angka di laboratorium lalu amati lagi arah garis bilangannya!', 'warning');
+      }
+      saveState();
+      renderMeetingView();
+    }
+
+    function renderLabPracticeCard(meeting, lab) {
+      const challenges = meeting.materi.labChallenges || [];
+      if (!challenges.length) return '';
+
+      const solvedCount = challenges.filter(ch => appState.labChallengeProgress[ch.id]?.solved).length;
+
+      return `
+        <div class="rounded-3xl bg-gradient-to-br from-sky-50 via-white to-emerald-50/60 border-2 border-sky-300/80 p-5 sm:p-6 space-y-4 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sky-200/80 pb-3">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-600 text-white">
+                🧪 Misi Praktik Laboratorium Garis Bilangan
+              </span>
+              <h5 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1.5">
+                Coba Sendiri di Lab &amp; Jawab Tantangan Pengamatan!
+              </h5>
+              <p class="text-xs text-slate-600 mt-0.5">
+                Atur angka pada Laboratorium Garis Bilangan di atas sesuai instruksi (atau klik tombol <strong>Atur Otomatis ke Lab</strong>), lalu jawab pertanyaannya.
+              </p>
+            </div>
+            <span class="text-xs font-extrabold px-3 py-1.5 rounded-xl ${solvedCount === challenges.length ? 'bg-emerald-500 text-white' : 'bg-white border border-sky-200 text-sky-800'}">
+              Misi Lab: ${solvedCount}/${challenges.length}
+            </span>
+          </div>
+
+          <div class="space-y-4">
+            ${challenges.map((ch) => {
+              const attempt = appState.labChallengeProgress[ch.id] || { wrongOptions: [], solved: false };
+              const configured = isLabConfiguredForChallenge(ch, lab);
+
+              return `
+                <div class="rounded-2xl border p-4 sm:p-5 transition ${attempt.solved ? 'bg-emerald-50/70 border-emerald-300' : 'bg-white border-sky-200'}">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800">
+                        ${ch.title}
+                      </span>
+                      ${configured
+                        ? '<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">✅ Lab Sesuai Instruksi</span>'
+                        : '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">⚙️ Menunggu Pengaturan Lab</span>'}
+                    </div>
+
+                    <button
+                      type="button"
+                      onclick="applyLabChallengePreset('${ch.id}')"
+                      class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold shadow-xs transition cursor-pointer"
+                    >
+                      🧭 Atur Otomatis ke Lab
+                    </button>
+                  </div>
+
+                  <div class="bg-sky-50/80 border border-sky-200/80 rounded-xl p-3 text-xs sm:text-sm text-slate-800 space-y-1">
+                    <p><strong>Langkah Praktik:</strong> ${ch.instruction}</p>
+                    <p class="text-[11px] text-sky-800"><em>Petunjuk: ${ch.hint}</em></p>
+                  </div>
+
+                  <p class="text-xs sm:text-sm font-extrabold text-slate-900 mt-3.5">${ch.question}</p>
+
+                  <div class="grid grid-cols-1 gap-2 mt-2.5">
+                    ${ch.options.map((opt, optIdx) => {
+                      const isWrong = attempt.wrongOptions.includes(optIdx);
+                      const isCorrect = attempt.solved && optIdx === ch.correctIndex;
+                      let btnClass = 'bg-sky-50/40 border-sky-200 hover:border-sky-500 text-slate-900';
+                      if (isCorrect) btnClass = 'bg-emerald-500 border-emerald-600 text-white font-extrabold';
+                      else if (isWrong) btnClass = 'bg-rose-50 border-rose-300 text-rose-700 line-through opacity-80';
+
+                      return `
+                        <button
+                          type="button"
+                          onclick="answerLabChallenge('${ch.id}', ${optIdx}, ${ch.correctIndex})"
+                          ${attempt.solved ? 'disabled' : ''}
+                          class="text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer ${btnClass}"
+                        >
+                          <span class="font-extrabold mr-2">${String.fromCharCode(65 + optIdx)}.</span>${opt}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  ${attempt.solved ? `
+                    <div class="mt-3 bg-white border border-emerald-200 rounded-xl p-3 text-xs sm:text-sm text-emerald-950">
+                      <strong class="text-emerald-700">💡 Kesimpulan Eksplorasi:</strong> ${ch.explanation}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function buildSvgNumberLine({ labType, center, step, a, b, op, resultValue, animStep }) {
+      const svgW = 860;
+      const svgH = 260;
+      const axisY = 148;
+      const leftPad = 68;
+      const rightPad = svgW - 68;
+      const halfSpan = 5;
+      const minVal = center - halfSpan * step;
+      const maxVal = center + halfSpan * step;
+      const spanVal = Math.max(1, maxVal - minVal);
+
+      const valToX = (val) => leftPad + ((val - minVal) / spanVal) * (rightPad - leftPad);
+
+      // Ticks & Angka Sumbu
+      let ticksSvg = '';
+      for (let i = -halfSpan; i <= halfSpan; i++) {
+        const val = center + i * step;
+        const x = valToX(val);
+        const isZero = val === 0;
+        ticksSvg += `
+          <line x1="${x}" y1="${axisY - (isZero ? 14 : 9)}" x2="${x}" y2="${axisY + (isZero ? 14 : 9)}"
+                stroke="${isZero ? '#10B981' : '#0369A1'}" stroke-width="${isZero ? 3 : 2}" />
+          <text x="${x}" y="${axisY + 34}" text-anchor="middle"
+                fill="${isZero ? '#047857' : '#0F172A'}"
+                font-size="13" font-weight="${isZero ? '800' : '700'}">
+            ${formatSigned(val)}
+          </text>
+        `;
+      }
+
+      // Busur Loncatan & Penanda Titik
+      let arcsSvg = '';
+      let markersSvg = '';
+
+      const drawPin = (val, label, color, subYOffset = 68) => {
+        if (val < minVal || val > maxVal) return '';
+        const x = valToX(val);
+        return `
+          <g>
+            <circle cx="${x}" cy="${axisY}" r="8" fill="${color}" stroke="#FFFFFF" stroke-width="2.5" />
+            <rect x="${x - 36}" y="${axisY + subYOffset - 15}" width="72" height="22" rx="8" fill="${color}" />
+            <text x="${x}" y="${axisY + subYOffset}" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">
+              ${label}: ${formatSigned(val)}
+            </text>
+          </g>
+        `;
+      };
+
+      if (labType === 'compare') {
+        markersSvg += drawPin(a, 'Titik A', '#0284C7', 66);
+        markersSvg += drawPin(b, 'Titik B', '#10B981', 94);
+      } else {
+        // Bangun daftar titik loncatan
+        let points = [a, resultValue];
+        if (labType === 'muldiv' && op === '×' && a !== 0 && Math.abs(a) <= 12) {
+          points = [0];
+          const dir = a > 0 ? 1 : -1;
+          const count = Math.abs(a);
+          const jumpSize = dir * b;
+          for (let k = 1; k <= count; k++) {
+            points.push(k * jumpSize);
+          }
+        } else if (labType === 'addsub' && Math.abs(b) > 0 && Math.abs(b) <= 12) {
+          points = [a];
+          const delta = op === '+' ? b : -b;
+          const dir = delta >= 0 ? 1 : -1;
+          for (let k = 1; k <= Math.abs(delta); k++) {
+            points.push(a + k * dir);
+          }
+        }
+
+        const maxArcs = points.length - 1;
+        const visibleArcs = typeof animStep === 'number' ? Math.min(animStep, maxArcs) : maxArcs;
+
+        for (let k = 0; k < visibleArcs; k++) {
+          const p1 = Math.max(minVal, Math.min(maxVal, points[k]));
+          const p2 = Math.max(minVal, Math.min(maxVal, points[k + 1]));
+          const x1 = valToX(p1);
+          const x2 = valToX(p2);
+          const midX = (x1 + x2) / 2;
+          const arcHeight = Math.min(82, Math.max(30, Math.abs(x2 - x1) * 0.35));
+          const ctrlY = axisY - arcHeight;
+          const arcColor = p2 >= p1 ? '#10B981' : '#0284C7';
+
+          arcsSvg += `
+            <path d="M ${x1} ${axisY - 8} Q ${midX} ${ctrlY} ${x2} ${axisY - 8}"
+                  fill="none" stroke="${arcColor}" stroke-width="2.6" stroke-dasharray="5 3" />
+            <circle cx="${x2}" cy="${axisY - 8}" r="3.5" fill="${arcColor}" />
+          `;
+        }
+
+        const startPoint = labType === 'muldiv' && op === '×' ? 0 : a;
+        const currentPoint = points[visibleArcs] ?? resultValue;
+        markersSvg += drawPin(startPoint, 'Awal', '#0284C7', 66);
+        markersSvg += drawPin(currentPoint, 'Hasil', '#10B981', 94);
+      }
+
+      return `
+        <svg viewBox="0 0 ${svgW} ${svgH}" class="w-full min-w-[640px] h-auto select-none">
+          <!-- Indikator Tak Hingga Kiri & Kanan -->
+          <text x="24" y="${axisY + 5}" text-anchor="middle" fill="#0369A1" font-size="16" font-weight="800">−∞</text>
+          <text x="${svgW - 24}" y="${axisY + 5}" text-anchor="middle" fill="#0369A1" font-size="16" font-weight="800">+∞</text>
+
+          <!-- Garis Sumbu Utama -->
+          <line x1="${leftPad - 20}" y1="${axisY}" x2="${rightPad + 20}" y2="${axisY}" stroke="#0284C7" stroke-width="3" />
+          <polygon points="${leftPad - 26},${axisY} ${leftPad - 14},${axisY - 6} ${leftPad - 14},${axisY + 6}" fill="#0284C7" />
+          <polygon points="${rightPad + 26},${axisY} ${rightPad + 14},${axisY - 6} ${rightPad + 14},${axisY + 6}" fill="#0284C7" />
+
+          ${ticksSvg}
+          ${arcsSvg}
+          ${markersSvg}
+        </svg>
+      `;
+    }
+
+    function updateLabScale(newStep) {
+      stopJumpAnimation();
+      appState.labState.step = Math.max(1, Number(newStep) || 1);
+      saveState();
+      renderMeetingView();
+    }
+
+    function panLabCenter(delta) {
+      stopJumpAnimation();
+      appState.labState.center = (Number(appState.labState.center) || 0) + delta;
+      saveState();
+      renderMeetingView();
+    }
+
+    function focusLabOnResult(targetVal) {
+      stopJumpAnimation();
+      const step = Math.max(1, Number(appState.labState.step) || 1);
+      appState.labState.center = Math.round(targetVal / step) * step;
+      saveState();
+      renderMeetingView();
+    }
+
+    function updateLabValue(field, rawVal) {
+      stopJumpAnimation();
+      if (field === 'op') {
+        appState.labState.op = rawVal;
+      } else {
+        const parsed = parseInt(rawVal, 10);
+        if (!Number.isNaN(parsed)) {
+          appState.labState[field] = parsed;
+          const step = Math.max(1, Number(appState.labState.step) || 1);
+          appState.labState.center = Math.round(parsed / step) * step;
+        }
+      }
+      saveState();
+      renderMeetingView();
+    }
+
+    function startJumpAnimation() {
+      stopJumpAnimation();
+      const lab = appState.labState;
+      const meeting = MEETINGS_DATA.find(m => m.id === appState.currentMeetingId) || MEETINGS_DATA[0];
+      const labType = meeting.materi.labType;
+      const a = Number(lab.a) || 0;
+      const b = Number(lab.b) || 0;
+      const op = lab.op || '+';
+
+      let totalSteps = 1;
+      if (labType === 'muldiv' && op === '×' && a !== 0 && Math.abs(a) <= 12) {
+        totalSteps = Math.abs(a);
+      } else if (labType === 'addsub' && Math.abs(b) > 0 && Math.abs(b) <= 12) {
+        totalSteps = Math.abs(op === '+' ? b : -b);
+      }
+
+      appState.labState.animStep = 0;
+      renderMeetingView();
+
+      jumpAnimTimer = setInterval(() => {
+        if (appState.labState.animStep >= totalSteps) {
+          stopJumpAnimation();
+          renderMeetingView();
+          return;
+        }
+        appState.labState.animStep += 1;
+        renderMeetingView();
+      }, 420);
+    }
+
+    // -------------------------------------------------------------------------
+    // TAHAP 3: LATIHAN PEMANASAN BERTAHAP
+    // -------------------------------------------------------------------------
+    function renderStage3Warmup(meeting) {
+      const solvedCount = meeting.warmup.filter(q => appState.warmupAttempts[q.id]?.solved).length;
+
+      return `
+        <section class="fade-in space-y-6">
+          <div class="bg-white rounded-3xl border border-sky-200/80 shadow-sm p-6 sm:p-8 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sky-100 pb-4">
+              <div>
+                <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-sky-700">
+                  🎯 Tahap 3 · Latihan Pemanasan (${meeting.shortTitle})
+                </span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-2">Uji Pemahaman Konsep Dasar</h3>
+              </div>
+              <span class="text-xs font-extrabold px-3 py-1.5 rounded-xl ${solvedCount === meeting.warmup.length ? 'bg-emerald-500 text-white' : 'bg-sky-50 text-sky-800 border border-sky-200'}">
+                Terjawab Benar: ${solvedCount}/${meeting.warmup.length}
+              </span>
+            </div>
+
+            <div class="space-y-4">
+              ${meeting.warmup.map((q, idx) => {
+                const attempt = appState.warmupAttempts[q.id] || { wrongOptions: [], solved: false };
+                return `
+                  <div class="rounded-2xl border p-5 ${attempt.solved ? 'bg-emerald-50/70 border-emerald-300' : 'bg-sky-50/40 border-sky-200/80'}">
+                    <p class="text-sm sm:text-base font-bold text-slate-900">
+                      <span class="inline-block px-2 py-0.5 rounded-lg bg-sky-600 text-white text-xs font-extrabold mr-1.5">Soal ${idx + 1}</span>
+                      ${q.question}
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
+                      ${q.options.map((opt, optIdx) => {
+                        const isWrong = attempt.wrongOptions.includes(optIdx);
+                        const isCorrect = attempt.solved && optIdx === q.correctIndex;
+                        let btnClass = 'bg-white border-sky-200 hover:border-sky-500 text-slate-900';
+                        if (isCorrect) btnClass = 'bg-emerald-500 border-emerald-600 text-white font-extrabold';
+                        else if (isWrong) btnClass = 'bg-rose-50 border-rose-300 text-rose-700 line-through opacity-80';
+
+                        return `
+                          <button
+                            type="button"
+                            onclick="answerWarmupQuestion('${q.id}', ${optIdx}, ${q.correctIndex})"
+                            ${attempt.solved ? 'disabled' : ''}
+                            class="text-left px-4 py-3 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer ${btnClass}"
+                          >
+                            <span class="font-extrabold mr-2">${String.fromCharCode(65 + optIdx)}.</span>${opt}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+
+                    ${attempt.solved ? `
+                      <div class="mt-3.5 bg-white border border-emerald-200 rounded-xl p-3.5 text-xs sm:text-sm text-emerald-950">
+                        <strong class="text-emerald-700">Pembahasan:</strong> ${q.explanation}
+                      </div>
+                    ` : attempt.wrongOptions.length > 0 ? `
+                      <p class="mt-3 text-xs font-semibold text-rose-700">
+                        Belum tepat, coba periksa kembali arah bilangan pada garis bilangan!
+                      </p>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-sky-100">
+              <button type="button" onclick="setStage(2)" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm cursor-pointer">
+                ← Tahap 2: Lab Garis Bilangan
+              </button>
+              <button type="button" onclick="setStage(4)" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs sm:text-sm shadow transition cursor-pointer">
+                Lanjut ke Tahap 4: Misi Studi Kasus &amp; Kode →
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function answerWarmupQuestion(qId, selectedIdx, correctIdx) {
+      if (!appState.warmupAttempts[qId]) {
+        appState.warmupAttempts[qId] = { wrongOptions: [], solved: false };
+      }
+      const attempt = appState.warmupAttempts[qId];
+      if (attempt.solved) return;
+
+      if (selectedIdx === correctIdx) {
+        attempt.solved = true;
+        showToast('Jawaban benar! Pemahamanmu semakin mantap.', 'success');
+      } else {
+        if (!attempt.wrongOptions.includes(selectedIdx)) {
+          attempt.wrongOptions.push(selectedIdx);
+        }
+        showToast('Jawaban kurang tepat, silakan coba pilihan lain.', 'warning');
+      }
+      saveState();
+      renderMeetingView();
+    }
+
+    function answerCaseTask(meetingId, taskId, selectedIdx, correctIdx) {
+      if (!appState.caseProgress[taskId]) {
+        appState.caseProgress[taskId] = { wrongOptions: [], solved: false };
+      }
+      const attempt = appState.caseProgress[taskId];
+      if (attempt.solved) return;
+
+      if (selectedIdx === correctIdx) {
+        attempt.solved = true;
+
+        const meeting = MEETINGS_DATA.find(m => m.id === meetingId);
+        const solvedTask = meeting?.caseStudy.tasks.find(t => t.id === taskId);
+        const allTasksDone = meeting && meeting.caseStudy.tasks.every(t => appState.caseProgress[t.id]?.solved);
+
+        if (allTasksDone && !appState.completedMeetings.includes(meetingId)) {
+          appState.completedMeetings.push(meetingId);
+          showToast(
+            meetingId < 3
+              ? `Kode "${meeting.caseStudy.secretWord}" terbuka! Pertemuan ${meetingId + 1} kini siap diakses.`
+              : `Kode "${meeting.caseStudy.secretWord}" terbuka! Ulangan Akhir & Refleksi Bab 1 kini terbuka!`,
+            'success'
+          );
+        } else {
+          showToast(`Tepat! Potongan kode huruf "${solvedTask?.codePiece || ''}" berhasil dibuka!`, 'success');
+        }
+      } else {
+        if (!attempt.wrongOptions.includes(selectedIdx)) {
+          attempt.wrongOptions.push(selectedIdx);
+        }
+        showToast('Jawaban belum tepat. Periksa kembali perhitunganmu untuk membuka kode hurufnya.', 'warning');
+      }
+
+      saveState();
+      updateHeaderAndNav();
+      renderMeetingView();
+    }
+
+    // =========================================================================
+    // HALAMAN ULANGAN AKHIR (10 SOAL) & REFLEKSI DIRI BAB 1
+    // =========================================================================
+    function renderExamAndReflectionView() {
+      const mainEl = document.getElementById('appMain');
+      if (!mainEl) return;
+
+      const qIdx = Math.max(0, Math.min(FINAL_EXAM_QUESTIONS.length - 1, appState.examCurrentQuestion || 0));
+      const currentQ = FINAL_EXAM_QUESTIONS[qIdx];
+      const answeredCount = FINAL_EXAM_QUESTIONS.filter(q => typeof appState.examAnswers[q.id] === 'number').length;
+      const refl = appState.reflectionData || DEFAULT_REFLECTION;
+
+      mainEl.innerHTML = `
+        <div class="fade-in space-y-6">
+          <!-- BAGIAN A: ULANGAN AKHIR BAB 1 -->
+          <section class="bg-white rounded-3xl border border-sky-200/80 shadow-sm p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-start justify-between gap-4 border-b border-sky-100 pb-5">
+              <div>
+                <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-sky-700">
+                  📝 Evaluasi Sumatif Bab 1 · Bilangan Bulat
+                </span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
+                  Ulangan Akhir Bab 1 (10 Soal Pilihan Ganda)
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                  Kerjakan seluruh soal dengan jujur dan teliti. Hasil penilaian dan pembahasan lengkap langsung muncul setelah dikumpulkan.
+                </p>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <div class="px-4 py-2 rounded-2xl bg-sky-50 border border-sky-200 text-center">
+                  <p class="text-[10px] font-bold text-sky-700 uppercase">Terjawab</p>
+                  <p class="text-lg font-extrabold text-sky-900">${answeredCount}/10</p>
+                </div>
+                ${appState.examSubmitted ? `
+                  <div class="px-4 py-2 rounded-2xl bg-emerald-50 border border-emerald-300 text-center">
+                    <p class="text-[10px] font-bold text-emerald-700 uppercase">Nilai Akhir</p>
+                    <p class="text-lg font-extrabold text-emerald-700">${appState.examScore}</p>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Nomor Navigasi Soal 1-10 -->
+            <div class="flex flex-wrap gap-2">
+              ${FINAL_EXAM_QUESTIONS.map((q, idx) => {
+                const isCurrent = idx === qIdx;
+                const userAns = appState.examAnswers[q.id];
+                const isAnswered = typeof userAns === 'number';
+                let pillClass = 'bg-sky-50 border-sky-200 text-slate-700 hover:bg-sky-100';
+
+                if (appState.examSubmitted) {
+                  const isCorrect = userAns === q.correctIndex;
+                  pillClass = isCorrect
+                    ? 'bg-emerald-500 border-emerald-600 text-white'
+                    : 'bg-rose-500 border-rose-600 text-white';
+                } else if (isCurrent) {
+                  pillClass = 'bg-sky-600 border-sky-700 text-white shadow-xs';
+                } else if (isAnswered) {
+                  pillClass = 'bg-emerald-100 border-emerald-300 text-emerald-900';
+                }
+
+                return `
+                  <button
+                    type="button"
+                    onclick="selectExamQuestion(${idx})"
+                    class="w-9 h-9 rounded-xl border text-xs font-extrabold transition cursor-pointer ${pillClass}"
+                  >
+                    ${idx + 1}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Tampilan Soal Aktif -->
+            <div class="rounded-2xl bg-sky-50/50 border border-sky-200 p-5 sm:p-6 space-y-4">
+              <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">
+                <span class="inline-block px-2.5 py-0.5 rounded-lg bg-sky-600 text-white text-xs font-extrabold mr-2">No. ${qIdx + 1}</span>
+                ${currentQ.question}
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${currentQ.options.map((opt, optIdx) => {
+                  const selected = appState.examAnswers[currentQ.id] === optIdx;
+                  const isCorrectOpt = optIdx === currentQ.correctIndex;
+                  let optClass = 'bg-white border-sky-200 hover:border-sky-500 text-slate-900';
+
+                  if (appState.examSubmitted) {
+                    if (isCorrectOpt) {
+                      optClass = 'bg-emerald-500 border-emerald-600 text-white font-extrabold';
+                    } else if (selected && !isCorrectOpt) {
+                      optClass = 'bg-rose-100 border-rose-400 text-rose-900 font-bold';
+                    } else {
+                      optClass = 'bg-white border-slate-200 text-slate-600 opacity-80';
+                    }
+                  } else if (selected) {
+                    optClass = 'bg-sky-600 border-sky-700 text-white font-extrabold shadow-xs';
+                  }
+
+                  return `
+                    <button
+                      type="button"
+                      onclick="chooseExamAnswer('${currentQ.id}', ${optIdx})"
+                      ${appState.examSubmitted ? 'disabled' : ''}
+                      class="text-left px-4 py-3.5 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer ${optClass}"
+                    >
+                      <span class="font-extrabold mr-2">${String.fromCharCode(65 + optIdx)}.</span>${opt}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              ${appState.examSubmitted ? `
+                <div class="bg-white border border-emerald-200 rounded-xl p-4 text-xs sm:text-sm text-emerald-950">
+                  <strong class="text-emerald-700">Pembahasan Soal ${qIdx + 1}:</strong> ${currentQ.explanation}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Kontrol Navigasi Soal & Kumpulkan -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-sky-100">
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="selectExamQuestion(${qIdx - 1})"
+                  ${qIdx === 0 ? 'disabled' : ''}
+                  class="px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 disabled:opacity-40 text-xs sm:text-sm font-bold text-slate-700 cursor-pointer"
+                >
+                  ← Sebelumnya
+                </button>
+                <button
+                  type="button"
+                  onclick="selectExamQuestion(${qIdx + 1})"
+                  ${qIdx === FINAL_EXAM_QUESTIONS.length - 1 ? 'disabled' : ''}
+                  class="px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 disabled:opacity-40 text-xs sm:text-sm font-bold text-slate-700 cursor-pointer"
+                >
+                  Berikutnya →
+                </button>
+              </div>
+
+              ${!appState.examSubmitted ? `
+                <button
+                  type="button"
+                  onclick="submitFinalExam()"
+                  class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs sm:text-sm shadow transition cursor-pointer"
+                >
+                  ✅ Kumpulkan Jawaban Ulangan
+                </button>
+              ` : `
+                <button
+                  type="button"
+                  onclick="retakeFinalExam()"
+                  class="px-4 py-2 rounded-xl border border-sky-300 hover:bg-sky-50 text-sky-800 font-bold text-xs sm:text-sm cursor-pointer"
+                >
+                  ↺ Ulangi Latihan Soal
+                </button>
+              `}
+            </div>
+          </section>
+
+          <!-- BAGIAN B: MUHASABAH & REFLEKSI DIRI BAB 1 -->
+          <section class="bg-white rounded-3xl border border-sky-200/80 shadow-sm p-6 sm:p-8 space-y-6">
+            <div class="border-b border-sky-100 pb-4">
+              <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                🌿 Muhasabah &amp; Refleksi Diri Bab 1
+              </span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-2">
+                Refleksi Pemahaman &amp; Sikap Amanah Pelajar
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                Evaluasi pemahamanmu pada ketiga sub-bab dan tuliskan komitmen kebaikanmu untuk membuka <strong>Kartu Capaian Ketuntasan Bab 1</strong>.
+              </p>
+            </div>
+
+            <!-- 1. Skala Pemahaman Tiap Sub-Bab -->
+            <div class="space-y-3">
+              <p class="text-sm font-extrabold text-slate-900">1. Bagaimana tingkat pemahamanmu setelah mempelajari Bab 1: Bilangan Bulat?</p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                ${[
+                  { key: 'understanding1', title: 'Sub-Bab 1.1: Mengenal & Membandingkan Bilangan Bulat' },
+                  { key: 'understanding2', title: 'Sub-Bab 1.2: Penjumlahan & Pengurangan Bilangan Bulat' },
+                  { key: 'understanding3', title: 'Sub-Bab 1.3: Perkalian, Pembagian & Operasi Campuran' }
+                ].map(item => `
+                  <div class="rounded-2xl bg-sky-50/70 border border-sky-200 p-4 space-y-2.5">
+                    <p class="text-xs font-bold text-slate-900">${item.title}</p>
+                    <div class="flex flex-col gap-1.5">
+                      ${['Sangat Paham', 'Cukup Paham', 'Perlu Latihan Lagi'].map(level => `
+                        <label class="flex items-center gap-2 text-xs font-semibold text-slate-800 cursor-pointer">
+                          <input
+                            type="radio"
+                            name="${item.key}"
+                            value="${level}"
+                            ${refl[item.key] === level ? 'checked' : ''}
+                            onchange="updateReflectionUnderstanding('${item.key}', '${level}')"
+                            class="accent-sky-600 cursor-pointer"
+                          />
+                          <span>${level}</span>
+                        </label>
+                      `).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- 2. Pilihan Komitmen Sikap Amanah -->
+            <div class="space-y-3">
+              <p class="text-sm font-extrabold text-slate-900">2. Pilih komitmen sikap amanah yang akan kamu terapkan dalam keseharian di sekolah &amp; rumah (boleh pilih lebih dari satu):</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${REFLECTION_COMMITMENTS.map((comm, idx) => {
+                  const checked = Array.isArray(refl.selectedCommitments) && refl.selectedCommitments.includes(idx);
+                  return `
+                    <label class="flex items-start gap-2.5 p-3.5 rounded-2xl border cursor-pointer transition ${checked ? 'bg-emerald-50 border-emerald-300' : 'bg-sky-50/50 border-sky-200 hover:bg-sky-100/60'}">
+                      <input
+                        type="checkbox"
+                        ${checked ? 'checked' : ''}
+                        onchange="toggleReflectionCommitment(${idx})"
+                        class="mt-0.5 w-4 h-4 rounded accent-emerald-600 cursor-pointer shrink-0"
+                      />
+                      <span class="text-xs sm:text-sm font-semibold text-slate-900">${comm}</span>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- 3. Catatan Refleksi Pribadi -->
+            <div class="space-y-2">
+              <label for="reflectionPersonalNote" class="block text-sm font-extrabold text-slate-900">
+                3. Tuliskan hal paling berkesan yang kamu pelajari di Bab 1 &amp; targetmu pada bab berikutnya:
+              </label>
+              <textarea
+                id="reflectionPersonalNote"
+                rows="3"
+                placeholder="Contoh: Saya jadi paham mengapa pengurangan bilangan negatif seperti 5 - (-3) melompat ke kanan menjadi 8, dan saya bertekad selalu jujur saat mencatat uang kas kelas..."
+                class="w-full rounded-2xl border border-sky-300 p-3.5 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-sky-600"
+              >${escapeHtml(refl.personalNote)}</textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <button
+                type="button"
+                onclick="saveReflectionForm()"
+                class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm shadow transition cursor-pointer"
+              >
+                💾 Simpan Refleksi &amp; Tampilkan Kartu Capaian
+              </button>
+              ${refl.savedAt ? `<span class="text-xs font-bold text-emerald-600">✅ Refleksi tersimpan (${refl.savedAt})</span>` : ''}
+            </div>
+
+            <!-- KARTU RINGKASAN CAPAIAN & SERTIFIKAT MINI KIBLAT -->
+            ${refl.savedAt ? `
+              <div class="fade-in islamic-pattern text-white rounded-3xl p-6 sm:p-7 border-2 border-emerald-400 shadow-lg space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sky-400/30 pb-4">
+                  <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500 text-white">
+                      🏅 Kartu Capaian Ketuntasan Bab 1
+                    </span>
+                    <h4 class="text-xl font-extrabold mt-2">KIBLAT — Kode Ilmu Bilangan Bulat</h4>
+                    <p class="text-xs text-emerald-200 font-bold mt-1">Kode Ilmu Terkumpul: JUJUR • TELITI • AMANAH</p>
+                  </div>
+                  <div class="bg-sky-950/80 border border-emerald-400/60 rounded-2xl px-4 py-2.5 text-center">
+                    <p class="text-[10px] uppercase font-bold text-sky-200">Skor Ulangan Bab 1</p>
+                    <p class="text-2xl font-extrabold text-emerald-300">${appState.examScore !== null ? appState.examScore : 'Belum dikumpulkan'}</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                  <div class="bg-sky-950/60 rounded-xl p-3 border border-sky-400/30">
+                    <p class="text-sky-200 font-bold">Sub-Bab 1.1</p>
+                    <p class="font-extrabold text-white mt-0.5">${refl.understanding1 || 'Tuntas'}</p>
+                  </div>
+                  <div class="bg-sky-950/60 rounded-xl p-3 border border-sky-400/30">
+                    <p class="text-sky-200 font-bold">Sub-Bab 1.2</p>
+                    <p class="font-extrabold text-white mt-0.5">${refl.understanding2 || 'Tuntas'}</p>
+                  </div>
+                  <div class="bg-sky-950/60 rounded-xl p-3 border border-sky-400/30">
+                    <p class="text-sky-200 font-bold">Sub-Bab 1.3</p>
+                    <p class="font-extrabold text-white mt-0.5">${refl.understanding3 || 'Tuntas'}</p>
+                  </div>
+                </div>
+
+                ${refl.personalNote ? `
+                  <div class="bg-sky-950/60 rounded-2xl p-4 border border-sky-400/30 text-xs sm:text-sm text-sky-50">
+                    <strong class="text-emerald-300">Catatan Muhasabahku:</strong> “${escapeHtml(refl.personalNote)}”
+                  </div>
+                ` : ''}
+              </div>
+            ` : ''}
+          </section>
+        </div>
+      `;
+    }
+
+    function selectExamQuestion(index) {
+      appState.examCurrentQuestion = Math.max(0, Math.min(FINAL_EXAM_QUESTIONS.length - 1, index));
+      saveState();
+      renderExamAndReflectionView();
+    }
+
+    function chooseExamAnswer(qId, optIdx) {
+      if (appState.examSubmitted) return;
+      appState.examAnswers[qId] = optIdx;
+      saveState();
+      renderExamAndReflectionView();
+    }
+
+    function submitFinalExam() {
+      const unanswered = FINAL_EXAM_QUESTIONS.filter(q => typeof appState.examAnswers[q.id] !== 'number').length;
+      if (unanswered > 0) {
+        showToast(`Masih ada ${unanswered} soal yang belum diisi. Lengkapi semua 10 soal terlebih dahulu.`, 'warning');
+        return;
+      }
+
+      let correctCount = 0;
+      FINAL_EXAM_QUESTIONS.forEach(q => {
+        if (appState.examAnswers[q.id] === q.correctIndex) {
+          correctCount += 1;
+        }
+      });
+
+      appState.examScore = correctCount * 10;
+      appState.examSubmitted = true;
+      saveState();
+      updateHeaderAndNav();
+      renderExamAndReflectionView();
+      showToast(`Ulangan selesai! Nilaimu: ${appState.examScore}/100.`, 'success');
+    }
+
+    function retakeFinalExam() {
+      appState.examAnswers = {};
+      appState.examSubmitted = false;
+      appState.examScore = null;
+      appState.examCurrentQuestion = 0;
+      saveState();
+      updateHeaderAndNav();
+      renderExamAndReflectionView();
+      showToast('Ulangan direset. Silakan kerjakan kembali dengan teliti!', 'info');
+    }
+
+    function updateReflectionUnderstanding(key, value) {
+      appState.reflectionData[key] = value;
+      saveState();
+    }
+
+    function toggleReflectionCommitment(idx) {
+      const list = Array.isArray(appState.reflectionData.selectedCommitments)
+        ? [...appState.reflectionData.selectedCommitments]
+        : [];
+      const pos = list.indexOf(idx);
+      if (pos >= 0) list.splice(pos, 1);
+      else list.push(idx);
+      appState.reflectionData.selectedCommitments = list;
+      saveState();
+      renderExamAndReflectionView();
+    }
+
+    function saveReflectionForm() {
+      const noteEl = document.getElementById('reflectionPersonalNote');
+      if (noteEl) {
+        appState.reflectionData.personalNote = noteEl.value.trim();
+      }
+      if (!appState.reflectionData.understanding1 || !appState.reflectionData.understanding2 || !appState.reflectionData.understanding3) {
+        showToast('Pilih skala pemahamanmu untuk ketiga sub-bab terlebih dahulu.', 'warning');
+        return;
+      }
+      const now = new Date();
+      appState.reflectionData.savedAt = now.toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+      saveState();
+      updateHeaderAndNav();
+      renderExamAndReflectionView();
+      showToast('Alhamdulillah, refleksi dan Kartu Capaian Bab 1 berhasil disimpan!', 'success');
+    }
+
+    // =========================================================================
+    // INISIALISASI APLIKASI
+    // =========================================================================
+    function initKiblatApp() {
+      try {
+        loadState();
+        renderApp();
+      } catch (err) {
+        console.error('Terjadi kesalahan saat memuat aplikasi KIBLAT:', err);
+        const mainEl = document.getElementById('appMain');
+        if (mainEl) {
+          mainEl.innerHTML = `<div class="bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl p-6 text-sm font-semibold">Maaf, terjadi kendala saat memuat tampilan aplikasi. Silakan muat ulang halaman.</div>`;
+        }
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initKiblatApp);
+    } else {
+      initKiblatApp();
+    }
+  </script>
+</body>
+</html>
