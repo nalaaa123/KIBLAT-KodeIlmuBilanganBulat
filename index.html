@@ -92,7 +92,7 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-sky-100 selection:text-sky-900">
 
-  <!-- HEADER UTAMA THALIB -->
+  <!-- HEADER UTAMA KIBLAT -->
   <header class="islamic-pattern text-white shadow-lg sticky top-0 z-40 border-b border-sky-700/70">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
       <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
@@ -160,7 +160,7 @@
       </div>
       <h3 class="text-lg font-extrabold text-slate-900">Reset Seluruh Progres Belajar?</h3>
       <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
-        Semua progres pertemuan, jawaban latihan pemanasan, studi kasus, nilai ulangan akhir, dan catatan refleksi pada Bab 1 akan dihapus dan kembali ke awal.
+        Semua progres pertemuan, misi eksplorasi laboratorium, jawaban latihan pemanasan, studi kasus, nilai ulangan akhir, dan catatan refleksi pada Bab 1 akan dihapus dan kembali ke awal.
       </p>
       <div class="mt-6 flex items-center justify-end gap-2.5">
         <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm cursor-pointer">
@@ -237,7 +237,44 @@
           ],
           labType: 'compare',
           defaultA: -4,
-          defaultB: 3
+          defaultB: 3,
+          labChallenges: [
+            {
+              id: 'lc1_1',
+              title: 'Eksplorasi 1: Membandingkan Dua Bilangan Negatif',
+              instruction: 'Atur Bilangan Pertama (Titik A) = −8 dan Bilangan Kedua (Titik B) = −3 pada Laboratorium Garis Bilangan di atas, lalu amati posisinya!',
+              checkType: 'compare',
+              targetA: -8,
+              targetB: -3,
+              hint: 'Ketik −8 pada kolom Bilangan Pertama (Titik A) dan −3 pada kolom Bilangan Kedua (Titik B).',
+              question: 'Setelah melihat posisi Titik A (−8) dan Titik B (−3) di garis bilangan, pernyataan mana yang tepat?',
+              options: [
+                'Titik A (−8) berada di sebelah kanan Titik B (−3), sehingga −8 > −3',
+                'Titik B (−3) berada di sebelah kanan Titik A (−8), sehingga −3 > −8',
+                'Jarak dari Titik A (−8) ke Titik B (−3) adalah 11 satuan'
+              ],
+              correctIndex: 1,
+              explanation: 'Benar! Pada garis bilangan, −3 terletak 5 satuan di sebelah kanan −8, sehingga −3 > −8.'
+            },
+            {
+              id: 'lc1_2',
+              title: 'Eksplorasi 2: Skala Interval Besar (×10)',
+              instruction: 'Ubah Skala Interval menjadi ×10, lalu atur Titik A = −30 dan Titik B = 20 pada laboratorium!',
+              checkType: 'compare',
+              targetStep: 10,
+              targetA: -30,
+              targetB: 20,
+              hint: 'Klik tombol Skala Interval ×10, lalu isi Titik A = −30 dan Titik B = 20.',
+              question: 'Dengan skala ×10, berapa satuan langkah (kotak interval) jarak dari Titik A (−30) menuju Titik B (+20)?',
+              options: [
+                '3 langkah interval (30 satuan)',
+                '5 langkah interval (50 satuan)',
+                '1 langkah interval (10 satuan)'
+              ],
+              correctIndex: 1,
+              explanation: 'Tepat! Dari −30 ke 0 berjarak 3 interval (30 satuan) dan dari 0 ke +20 berjarak 2 interval (20 satuan), totalnya 5 langkah interval = 50 satuan.'
+            }
+          ]
         },
         warmup: [
           {
@@ -337,7 +374,45 @@
           labType: 'addsub',
           defaultA: -3,
           defaultOp: '+',
-          defaultB: 7
+          defaultB: 7,
+          labChallenges: [
+            {
+              id: 'lc2_1',
+              title: 'Eksplorasi 1: Melompat Melewati Titik Nol',
+              instruction: 'Simulasikan (−4) + 9 di laboratorium (set Awal = −4, Operasi = +, Bilangan Kedua = 9), lalu klik "▶ Putar Animasi Loncatan"!',
+              checkType: 'addsub',
+              targetA: -4,
+              targetOp: '+',
+              targetB: 9,
+              hint: 'Isi Bilangan Pertama = −4, pilih tombol operasi +, isi Bilangan Kedua = 9, lalu amati garis bilangan.',
+              question: 'Ke arah mana busur loncatan bergerak dari titik −4 dan di angka berapa panah berhenti?',
+              options: [
+                'Bergerak 9 langkah ke kiri dan berhenti di −13',
+                'Bergerak 9 langkah ke kanan melewati 0 dan berhenti di +5',
+                'Bergerak 4 langkah ke kanan dan berhenti di +9'
+              ],
+              correctIndex: 1,
+              explanation: 'Mantap! Dari −4 melompat 9 langkah ke kanan melewati 0 akan mendarat tepat di +5.'
+            },
+            {
+              id: 'lc2_2',
+              title: 'Eksplorasi 2: Mengurangi Bilangan Negatif',
+              instruction: 'Uji operasi 2 − (−5) pada laboratorium (set Awal = 2, Operasi = −, Bilangan Kedua = −5) dan putar animasinya!',
+              checkType: 'addsub',
+              targetA: 2,
+              targetOp: '−',
+              targetB: -5,
+              hint: 'Isi Bilangan Pertama = 2, pilih tombol operasi −, lalu isi Bilangan Kedua = −5.',
+              question: 'Mengapa panah hasil 2 − (−5) mendarat di +7 pada garis bilangan?',
+              options: [
+                'Karena mengurangi negatif (− (−5)) berbalik arah melangkah 5 satuan ke kanan (2 + 5 = 7)',
+                'Karena 2 dikurangi 5 sama dengan 7',
+                'Karena semua hasil pengurangan selalu positif'
+              ],
+              correctIndex: 0,
+              explanation: 'Benar sekali! Mengurangi bilangan negatif sama dengan menambah lawannya, sehingga bergerak 5 langkah ke kanan menjadi +7.'
+            }
+          ]
         },
         warmup: [
           {
@@ -427,7 +502,45 @@
           labType: 'muldiv',
           defaultA: 3,
           defaultOp: '×',
-          defaultB: -4
+          defaultB: -4,
+          labChallenges: [
+            {
+              id: 'lc3_1',
+              title: 'Eksplorasi 1: Lompatan Berulang ke Arah Negatif',
+              instruction: 'Atur laboratorium untuk menghitung 4 × (−3) (set a = 4, Operasi = ×, b = −3), lalu tekan "▶ Putar Animasi Loncatan"!',
+              checkType: 'muldiv',
+              targetA: 4,
+              targetOp: '×',
+              targetB: -3,
+              hint: 'Isi Bilangan Pertama = 4, pilih operasi ×, dan isi Bilangan Kedua = −3 (gunakan skala ×1 atau ×5 agar terlihat jelas).',
+              question: 'Bagaimana pola busur loncatan 4 × (−3) yang muncul di garis bilangan?',
+              options: [
+                '4 kali lompatan ke kiri sebesar 3 satuan dari 0 hingga mendarat di −12',
+                '3 kali lompatan ke kanan sebesar 4 satuan hingga mendarat di +12',
+                '4 kali lompatan ke kanan sebesar 3 satuan hingga mendarat di +12'
+              ],
+              correctIndex: 0,
+              explanation: 'Tepat! 4 × (−3) artinya melakukan 4 kali lompatan ke kiri masing-masing 3 satuan dari titik 0: −3, −6, −9, dan berhenti di −12.'
+            },
+            {
+              id: 'lc3_2',
+              title: 'Eksplorasi 2: Perkalian Dua Bilangan Negatif',
+              instruction: 'Sekarang ubah Bilangan Pertama (a) = −3 dan Bilangan Kedua (b) = −4 dengan operasi × pada laboratorium!',
+              checkType: 'muldiv',
+              targetA: -3,
+              targetOp: '×',
+              targetB: -4,
+              hint: 'Isi Bilangan Pertama = −3, pilih operasi ×, dan isi Bilangan Kedua = −4.',
+              question: 'Ke arah mana lompatan (−3) × (−4) bergerak dan berapa hasil akhirnya?',
+              options: [
+                'Bergerak ke kiri dan berhenti di −12',
+                'Bergerak ke kanan (berbalik arah karena negatif × negatif) dan berhenti di +12',
+                'Tetap diam di titik 0'
+              ],
+              correctIndex: 1,
+              explanation: 'Hebat! Tanda negatif pada pengali membalik arah lompatan −4 menjadi ke kanan sebanyak 3 kali (+4, +8, +12).'
+            }
+          ]
         },
         warmup: [
           {
@@ -587,6 +700,7 @@
         currentStage: 1,
         completedMeetings: [],
         warmupAttempts: {},
+        labChallengeProgress: {},
         caseProgress: {},
         labState: {
           center: 0,
@@ -632,6 +746,7 @@
             ...parsed,
             completedMeetings: Array.isArray(parsed.completedMeetings) ? parsed.completedMeetings : [],
             warmupAttempts: parsed.warmupAttempts && typeof parsed.warmupAttempts === 'object' ? parsed.warmupAttempts : {},
+            labChallengeProgress: parsed.labChallengeProgress && typeof parsed.labChallengeProgress === 'object' ? parsed.labChallengeProgress : {},
             caseProgress: parsed.caseProgress && typeof parsed.caseProgress === 'object' ? parsed.caseProgress : {},
             labState: {
               ...base.labState,
@@ -968,7 +1083,7 @@
                 <span class="text-lg sm:text-2xl font-bold text-sky-100">Kode Ilmu Bilangan Bulat</span>
               </h2>
               <p class="text-sm sm:text-base text-sky-50 leading-relaxed">
-                Pelajari konsep bilangan bulat dari −∞ hingga +∞ secara interaktif, tadabburi nilai-nilai Al-Qur'an di balik keseimbangan angka, jelajahi <strong>Laboratorium Garis Bilangan</strong>, dan kumpulkan setiap <strong>Kode Huruf Misi</strong> untuk merangkai kata kunci karakter pelajar amanah!
+                Pelajari konsep bilangan bulat dari −∞ hingga +∞ secara interaktif, tadabburi nilai-nilai Al-Qur'an di balik keseimbangan angka, jelajahi <strong>Laboratorium Garis Bilangan</strong> beserta misi praktiknya, dan kumpulkan setiap <strong>Kode Huruf Misi</strong> untuk merangkai kata kunci karakter pelajar amanah!
               </p>
 
               <div class="pt-2 flex flex-wrap items-center gap-3">
@@ -1152,9 +1267,9 @@
                 <div class="rounded-2xl bg-white border border-sky-200 p-4 flex items-start gap-3">
                   <span class="px-2.5 py-1 rounded-xl bg-sky-100 text-sky-800 font-extrabold text-xs shrink-0">Tahap 2</span>
                   <div>
-                    <h4 class="text-sm font-extrabold text-slate-900">Materi &amp; Laboratorium Garis Bilangan</h4>
+                    <h4 class="text-sm font-extrabold text-slate-900">Materi, Lab Garis Bilangan &amp; Misi Eksplorasi</h4>
                     <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                      Ubah angka sesukamu (positif maupun negatif), pilih <strong>Skala Interval (×1 s.d. ×100)</strong>, geser sumbu ke arah <strong>−∞ / +∞</strong>, dan tekan <strong>▶ Putar Animasi Loncatan</strong> untuk melihat pergerakan busur panah langkah demi langkah.
+                      Ubah angka sesukamu (positif maupun negatif), pilih <strong>Skala Interval (×1 s.d. ×100)</strong>, geser sumbu ke arah <strong>−∞ / +∞</strong>, putar animasi loncatan, lalu kerjakan <strong>Misi Praktik Laboratorium</strong> di bawahnya.
                     </p>
                   </div>
                 </div>
@@ -1253,7 +1368,7 @@
               <div class="rounded-2xl bg-sky-50/70 border border-sky-200 p-5 space-y-2.5">
                 <h3 class="text-base font-extrabold text-sky-900">Deskripsi Aplikasi</h3>
                 <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                  <strong>KIBLAT (Kode Ilmu Bilangan Bulat)</strong> adalah media pembelajaran web interaktif yang dirancang untuk membantu siswa kelas VII memahami konsep dan operasi bilangan bulat secara visual, kontekstual, dan bernilai karakter Islami. Melalui tadabbur ayat Al-Qur'an, simulasi garis bilangan dari −∞ hingga +∞, serta misi studi kasus berhadiah kode huruf, siswa diajak menumbuhkan sikap <strong>Jujur, Teliti, dan Amanah</strong>.
+                  <strong>KIBLAT (Kode Ilmu Bilangan Bulat)</strong> adalah media pembelajaran web interaktif yang dirancang untuk membantu siswa kelas VII memahami konsep dan operasi bilangan bulat secara visual, kontekstual, dan bernilai karakter Islami. Melalui tadabbur ayat Al-Qur'an, simulasi garis bilangan dari −∞ hingga +∞ beserta misi eksplorasi laboratorium, serta misi studi kasus berhadiah kode huruf, siswa diajak menumbuhkan sikap <strong>Jujur, Teliti, dan Amanah</strong>.
                 </p>
               </div>
 
@@ -1706,7 +1821,7 @@
               </div>
             </div>
 
-            <!-- Area Visualisasi Garis Bilangan SVG (Tinggi Lega agar Label Bawah Jelas) -->
+            <!-- Area Visualisasi Garis Bilangan SVG -->
             <div class="rounded-2xl border border-sky-200 bg-sky-50/40 p-2 sm:p-4 overflow-x-auto">
               ${svgHtml}
             </div>
@@ -1727,6 +1842,9 @@
               </div>
             ` : ''}
 
+            <!-- MISI PRAKTIK EKSPLORASI LABORATORIUM GARIS BILANGAN -->
+            ${renderLabPracticeCard(meeting, lab)}
+
             <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-sky-100">
               <button type="button" onclick="setStage(1)" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm cursor-pointer">
                 ← Tahap 1: Apersepsi
@@ -1740,13 +1858,169 @@
       `;
     }
 
+    function isLabConfiguredForChallenge(ch, lab) {
+      const aMatch = Number(lab.a) === Number(ch.targetA);
+      const bMatch = Number(lab.b) === Number(ch.targetB);
+      const opMatch = ch.targetOp ? lab.op === ch.targetOp : true;
+      const stepMatch = ch.targetStep ? Number(lab.step) === Number(ch.targetStep) : true;
+      return aMatch && bMatch && opMatch && stepMatch;
+    }
+
+    function applyLabChallengePreset(challengeId) {
+      const meeting = MEETINGS_DATA.find(m => m.id === appState.currentMeetingId) || MEETINGS_DATA[0];
+      const ch = (meeting.materi.labChallenges || []).find(item => item.id === challengeId);
+      if (!ch) return;
+
+      stopJumpAnimation();
+      if (typeof ch.targetStep === 'number') {
+        appState.labState.step = ch.targetStep;
+      }
+      if (typeof ch.targetA === 'number') {
+        appState.labState.a = ch.targetA;
+      }
+      if (typeof ch.targetB === 'number') {
+        appState.labState.b = ch.targetB;
+      }
+      if (ch.targetOp) {
+        appState.labState.op = ch.targetOp;
+      }
+
+      const step = Math.max(1, Number(appState.labState.step) || 1);
+      let focusTarget = Number(appState.labState.a) || 0;
+      if (ch.checkType === 'addsub') {
+        focusTarget = ch.targetOp === '+' ? ch.targetA + ch.targetB : ch.targetA - ch.targetB;
+      } else if (ch.checkType === 'muldiv') {
+        focusTarget = ch.targetOp === '×' ? ch.targetA * ch.targetB : Math.trunc(ch.targetA / (ch.targetB || 1));
+      }
+      appState.labState.center = Math.round(focusTarget / step) * step;
+
+      saveState();
+      renderMeetingView();
+      if (ch.checkType !== 'compare') {
+        startJumpAnimation();
+      } else {
+        showToast('Parameter laboratorium telah disetel! Amati posisi titik pada garis bilangan.', 'info');
+      }
+    }
+
+    function answerLabChallenge(challengeId, selectedIdx, correctIdx) {
+      if (!appState.labChallengeProgress[challengeId]) {
+        appState.labChallengeProgress[challengeId] = { wrongOptions: [], solved: false };
+      }
+      const attempt = appState.labChallengeProgress[challengeId];
+      if (attempt.solved) return;
+
+      if (selectedIdx === correctIdx) {
+        attempt.solved = true;
+        showToast('Eksplorasi laboratorium berhasil! Pengamatanmu tepat.', 'success');
+      } else {
+        if (!attempt.wrongOptions.includes(selectedIdx)) {
+          attempt.wrongOptions.push(selectedIdx);
+        }
+        showToast('Belum tepat—coba atur angka di laboratorium lalu amati lagi arah garis bilangannya!', 'warning');
+      }
+      saveState();
+      renderMeetingView();
+    }
+
+    function renderLabPracticeCard(meeting, lab) {
+      const challenges = meeting.materi.labChallenges || [];
+      if (!challenges.length) return '';
+
+      const solvedCount = challenges.filter(ch => appState.labChallengeProgress[ch.id]?.solved).length;
+
+      return `
+        <div class="rounded-3xl bg-gradient-to-br from-sky-50 via-white to-emerald-50/60 border-2 border-sky-300/80 p-5 sm:p-6 space-y-4 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sky-200/80 pb-3">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-600 text-white">
+                🧪 Misi Praktik Laboratorium Garis Bilangan
+              </span>
+              <h5 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1.5">
+                Coba Sendiri di Lab &amp; Jawab Tantangan Pengamatan!
+              </h5>
+              <p class="text-xs text-slate-600 mt-0.5">
+                Atur angka pada Laboratorium Garis Bilangan di atas sesuai instruksi (atau klik tombol <strong>Atur Otomatis ke Lab</strong>), lalu jawab pertanyaannya.
+              </p>
+            </div>
+            <span class="text-xs font-extrabold px-3 py-1.5 rounded-xl ${solvedCount === challenges.length ? 'bg-emerald-500 text-white' : 'bg-white border border-sky-200 text-sky-800'}">
+              Misi Lab: ${solvedCount}/${challenges.length}
+            </span>
+          </div>
+
+          <div class="space-y-4">
+            ${challenges.map((ch) => {
+              const attempt = appState.labChallengeProgress[ch.id] || { wrongOptions: [], solved: false };
+              const configured = isLabConfiguredForChallenge(ch, lab);
+
+              return `
+                <div class="rounded-2xl border p-4 sm:p-5 transition ${attempt.solved ? 'bg-emerald-50/70 border-emerald-300' : 'bg-white border-sky-200'}">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800">
+                        ${ch.title}
+                      </span>
+                      ${configured
+                        ? '<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">✅ Lab Sesuai Instruksi</span>'
+                        : '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">⚙️ Menunggu Pengaturan Lab</span>'}
+                    </div>
+
+                    <button
+                      type="button"
+                      onclick="applyLabChallengePreset('${ch.id}')"
+                      class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold shadow-xs transition cursor-pointer"
+                    >
+                      🧭 Atur Otomatis ke Lab
+                    </button>
+                  </div>
+
+                  <div class="bg-sky-50/80 border border-sky-200/80 rounded-xl p-3 text-xs sm:text-sm text-slate-800 space-y-1">
+                    <p><strong>Langkah Praktik:</strong> ${ch.instruction}</p>
+                    <p class="text-[11px] text-sky-800"><em>Petunjuk: ${ch.hint}</em></p>
+                  </div>
+
+                  <p class="text-xs sm:text-sm font-extrabold text-slate-900 mt-3.5">${ch.question}</p>
+
+                  <div class="grid grid-cols-1 gap-2 mt-2.5">
+                    ${ch.options.map((opt, optIdx) => {
+                      const isWrong = attempt.wrongOptions.includes(optIdx);
+                      const isCorrect = attempt.solved && optIdx === ch.correctIndex;
+                      let btnClass = 'bg-sky-50/40 border-sky-200 hover:border-sky-500 text-slate-900';
+                      if (isCorrect) btnClass = 'bg-emerald-500 border-emerald-600 text-white font-extrabold';
+                      else if (isWrong) btnClass = 'bg-rose-50 border-rose-300 text-rose-700 line-through opacity-80';
+
+                      return `
+                        <button
+                          type="button"
+                          onclick="answerLabChallenge('${ch.id}', ${optIdx}, ${ch.correctIndex})"
+                          ${attempt.solved ? 'disabled' : ''}
+                          class="text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer ${btnClass}"
+                        >
+                          <span class="font-extrabold mr-2">${String.fromCharCode(65 + optIdx)}.</span>${opt}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  ${attempt.solved ? `
+                    <div class="mt-3 bg-white border border-emerald-200 rounded-xl p-3 text-xs sm:text-sm text-emerald-950">
+                      <strong class="text-emerald-700">💡 Kesimpulan Eksplorasi:</strong> ${ch.explanation}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
     function buildSvgNumberLine({ labType, center, step, a, b, op, resultValue, animStep }) {
       const svgW = 860;
       const svgH = 260;
       const axisY = 148;
       const leftPad = 68;
       const rightPad = svgW - 68;
-      const tickCount = 11; // -5 s.d. +5 dari center
       const halfSpan = 5;
       const minVal = center - halfSpan * step;
       const maxVal = center + halfSpan * step;
@@ -2022,7 +2296,7 @@
       saveState();
       renderMeetingView();
     }
-// ... existing code ... -->
+
     function answerCaseTask(meetingId, taskId, selectedIdx, correctIdx) {
       if (!appState.caseProgress[taskId]) {
         appState.caseProgress[taskId] = { wrongOptions: [], solved: false };
